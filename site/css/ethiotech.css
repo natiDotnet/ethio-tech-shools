@@ -316,16 +316,78 @@ html, body {
   flex-direction: column;
 }
 
-.main-content {
-  max-width: 840px;
+.content-stage {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 28px;
   width: 100%;
-  margin: 28px auto;
-  padding: 36px 44px 48px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 28px 0;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0;
+  padding: 36px 48px 48px;
   background: var(--et-surface);
   border-radius: 16px;
   border: 1px solid var(--et-border);
   box-shadow: var(--et-shadow);
   font-size: var(--reader-font-size);
+}
+
+.toc-rail {
+  width: 220px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 86px;
+  padding: 14px 16px;
+  background: var(--et-surface);
+  border: 1px solid var(--et-border);
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.toc-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--et-muted);
+  margin: 0 0 10px;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toc-list a {
+  color: var(--et-muted);
+  text-decoration: none;
+  line-height: 1.4;
+  display: block;
+  padding: 3px 0 3px 10px;
+  border-left: 2px solid var(--et-border);
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.toc-list a:hover {
+  color: var(--et-primary);
+  border-left-color: var(--et-primary);
+}
+
+@media (max-width: 1260px) {
+  .toc-rail { display: none; }
 }
 
 .chapter-breadcrumb {
@@ -673,11 +735,12 @@ html, body {
     transition: left 0.22s ease;
   }
   .sidebar.open { left: 0; }
+  .content-stage { padding: 12px 10px 0; }
   .main-content {
-    margin: 12px 10px;
+    margin: 0;
     padding: 22px 18px 34px;
     border-radius: 12px;
-    max-width: calc(100vw - 20px);
+    max-width: 100%;
   }
   .tryit-modal { padding: 0; }
   .tryit-shell { border-radius: 0; }
@@ -702,6 +765,7 @@ html, body {
   .header-controls { gap: 5px; }
   .search-input { width: 105px; padding: 6px 10px; font-size: 12.5px; }
   .icon-btn { padding: 5px 8px; font-size: 12px; }
+  .content-stage { padding: 0; }
   .main-content {
     margin: 0;
     max-width: 100vw;

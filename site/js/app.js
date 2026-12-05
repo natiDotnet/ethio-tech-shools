@@ -6,6 +6,7 @@
   const sidebarBackdrop = document.getElementById('sidebarBackdrop');
   const chapterBreadcrumbEl = document.getElementById('chapterBreadcrumb');
   const chapterBodyEl = document.getElementById('chapterBody');
+  const tocRailEl = document.getElementById('tocRail');
   const topNavBtnsEl = document.getElementById('topNavBtns');
   const bottomNavBtnsEl = document.getElementById('bottomNavBtns');
   const searchInput = document.getElementById('searchInput');
@@ -190,6 +191,29 @@
     });
   }
 
+  function renderTocRail() {
+    if (!tocRailEl) return;
+    const headings = Array.from(chapterBodyEl.querySelectorAll('h2'));
+    if (headings.length === 0) {
+      tocRailEl.style.display = 'none';
+      return;
+    }
+    tocRailEl.style.display = '';
+    const items = headings
+      .map((h, i) => {
+        const id = `sec-${i}`;
+        h.id = id;
+        return `<li><a href="javascript:void(0)" data-toc-target="${id}">${escapeHtml(h.textContent)}</a></li>`;
+      })
+      .join('');
+    tocRailEl.innerHTML = `<div class="toc-title">On This Page</div><ul class="toc-list">${items}</ul>`;
+    tocRailEl.querySelectorAll('[data-toc-target]').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.getElementById(link.dataset.tocTarget)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
   let currentRoute = null;
 
   function loadRoute() {
@@ -204,6 +228,7 @@
     }
     chapterBodyEl.innerHTML = chapter.html;
     enhanceCodeBlocks();
+    renderTocRail();
     renderNavButtons(course, flat, idx, chapterId);
     renderSidebar(course, chapterId, flat, searchInput.value);
     document.title = `${chapter.title} — ${catalog.platformTitle || 'EthioTech Schools'}`;
