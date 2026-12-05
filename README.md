@@ -59,3 +59,13 @@ macle-w3schools/
 - [AGENTS.md](AGENTS.md) — Operating rules, invariants, and workflows for AI coding agents & developers.
 - [ARCHITECTURE.md](ARCHITECTURE.md) — Build pipeline, SPA runtime, SSG/GEO outputs, and simulator design.
 - [STANDARDS.md](STANDARDS.md) — Mandatory rules for adding courses/chapters, JSDoc, responsive design, SEO/GEO, and Definition of Done.
+
+---
+
+## Deployment (GitHub Pages)
+
+The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) automatically validates (`npm run check`) on every pull request and deploys `site/` to **GitHub Pages** on pushes to `main` or `master`.
+
+1. In your GitHub repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. *(Optional)* Set a repository variable `SITE_BASE_URL` (e.g. `https://<user>.github.io/<repo>`) for canonical links and `sitemap.xml`.
+3. Push to `main`/`master` or trigger **Validate & Deploy EthioTech Schools** manually from the **Actions** tab.
