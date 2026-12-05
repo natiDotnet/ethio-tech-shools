@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>71. ma.* System &amp; Base — Macle Native DSL | EthioTech Schools</title>
+  <meta name="description" content="System &amp; Base APIs (ma.getSystemInfoSync, ma.canIUse, ma.getUpdateManager) let your app inspect device dimensions, check API support, and manage updates." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ethiotech.schools/courses/macle-dsl/ch71.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="71. ma.* System &amp; Base — Macle Native DSL | EthioTech Schools" />
+  <meta property="og:description" content="System &amp; Base APIs (ma.getSystemInfoSync, ma.canIUse, ma.getUpdateManager) let your app inspect device dimensions, check API support, and manage updates." />
+  <meta property="og:url" content="https://ethiotech.schools/courses/macle-dsl/ch71.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="71. ma.* System &amp; Base — Macle Native DSL | EthioTech Schools" />
+  <meta name="twitter:description" content="System &amp; Base APIs (ma.getSystemInfoSync, ma.canIUse, ma.getUpdateManager) let your app inspect device dimensions, check API support, and manage updates." />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"71. ma.* System & Base","description":"System & Base APIs (ma.getSystemInfoSync, ma.canIUse, ma.getUpdateManager) let your app inspect device dimensions, check API support, and manage updates.","proficiencyLevel":"Beginner","isPartOf":{"@type":"Course","name":"Macle Native DSL","description":"Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.","provider":{"@type":"Organization","name":"EthioTech Schools"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EthioTech Schools","item":"https://ethiotech.schools/"},{"@type":"ListItem","position":2,"name":"Macle Native DSL","item":"https://ethiotech.schools/#macle-dsl/ch01"},{"@type":"ListItem","position":3,"name":"71. ma.* System & Base","item":"https://ethiotech.schools/courses/macle-dsl/ch71.html"}]}}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#macle-dsl/ch71" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">EthioTech Schools</span>
+        <span class="brand-sub">MACLE DSL</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#macle-dsl/ch71">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">MACLE DSL &bull; Module 14: Extended ma.* APIs</div>
+      <article><h1>Chapter 71: <code class="w3-codespan">ma.*</code> System &amp; Base APIs</h1>
+<div class="w3-panel w3-intro"><p>System &amp; Base APIs (<code class="w3-codespan">ma.getSystemInfoSync</code>, <code class="w3-codespan">ma.canIUse</code>, <code class="w3-codespan">ma.getUpdateManager</code>) let your app inspect device dimensions, check API support, and manage updates.</p></div>
+<h2>In This Chapter</h2>
+<ul class="w3-ul-disc">
+<li><code class="w3-codespan">ma.getSystemInfoSync()</code> &amp; <code class="w3-codespan">ma.getSystemSetting()</code></li>
+<li><code class="w3-codespan">ma.canIUse()</code> Feature Detection</li>
+<li><code class="w3-codespan">ma.getLaunchOptionsSync()</code> &amp; <code class="w3-codespan">ma.getUpdateManager()</code></li>
+</ul>
+<hr class="w3-hr" />
+<h2>Querying System Info</h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-javascript">const info = ma.getSystemInfoSync();
+console.log(info.platform, info.screenWidth, info.statusBarHeight);</div>
+        </div>
+      
+<h2>Checking API Availability (<code class="w3-codespan">ma.canIUse</code>)</h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-javascript">if (ma.canIUse("button.open-type.getUserInfo")) {
+  // Safe to use
+}</div>
+        </div>
+      
+<div class="w3-responsive"><table class="ws-table-all"><thead><tr><th>API</th><th>Purpose</th></tr></thead><tbody><tr><td><code class="w3-codespan">ma.getSystemInfoSync</code></td><td>Synchronously get device model, OS, screen dimensions</td></tr><tr><td><code class="w3-codespan">ma.getStatusBarHeight</code></td><td>Get status bar height for custom headers</td></tr><tr><td><code class="w3-codespan">ma.getLaunchOptionsSync</code></td><td>Get startup scene and query parameters</td></tr><tr><td><code class="w3-codespan">ma.getUpdateManager</code></td><td>Listen for and apply new mini-program versions</td></tr><tr><td><code class="w3-codespan">ma.base64ToArrayBuffer</code> / <code class="w3-codespan">ma.arrayBufferToBase64</code></td><td>Binary/Base64 conversion</td></tr></tbody></table></div>
+
+        <div class="w3-example">
+          <h3>Example: System Info Card</h3>
+          <div class="w3-code notranslate htmlHigh">&lt;view class="card"&gt;
+  &lt;text class="h"&gt;ma.getSystemInfoSync()&lt;/text&gt;
+  &lt;text class="row"&gt;Platform: {{platform}}&lt;/text&gt;
+  &lt;text class="row"&gt;Screen: {{width}} &amp;times; {{height}}&lt;/text&gt;
+  &lt;text class="row"&gt;Status Bar: {{statusBar}}px&lt;/text&gt;
+&lt;/view&gt;</div>
+          <button class="w3-btn tryit-btn" onclick="openTryIt('macle-dsl-ch71-ex-44')">Try it Yourself &raquo;</button>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

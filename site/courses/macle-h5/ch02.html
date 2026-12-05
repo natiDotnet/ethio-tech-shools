@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. H5 Config &amp; JSSDK — Macle H5 + JSSDK | EthioTech Schools</title>
+  <meta name="description" content="Every H5 Mini-Program requires project.config.json, app-config.json, .macle.config.json, and index.html to configure routing, permissions, and native JSSDK bridges." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ethiotech.schools/courses/macle-h5/ch02.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="2. H5 Config &amp; JSSDK — Macle H5 + JSSDK | EthioTech Schools" />
+  <meta property="og:description" content="Every H5 Mini-Program requires project.config.json, app-config.json, .macle.config.json, and index.html to configure routing, permissions, and native JSSDK bridges." />
+  <meta property="og:url" content="https://ethiotech.schools/courses/macle-h5/ch02.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="2. H5 Config &amp; JSSDK — Macle H5 + JSSDK | EthioTech Schools" />
+  <meta name="twitter:description" content="Every H5 Mini-Program requires project.config.json, app-config.json, .macle.config.json, and index.html to configure routing, permissions, and native JSSDK bridges." />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"2. H5 Config & JSSDK","description":"Every H5 Mini-Program requires project.config.json, app-config.json, .macle.config.json, and index.html to configure routing, permissions, and native JSSDK bridges.","proficiencyLevel":"Beginner","isPartOf":{"@type":"Course","name":"Macle H5 + JSSDK","description":"Build web-based mini-programs using HTML5 and the Macle JSSDK.","provider":{"@type":"Organization","name":"EthioTech Schools"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EthioTech Schools","item":"https://ethiotech.schools/"},{"@type":"ListItem","position":2,"name":"Macle H5 + JSSDK","item":"https://ethiotech.schools/#macle-h5/ch01"},{"@type":"ListItem","position":3,"name":"2. H5 Config & JSSDK","item":"https://ethiotech.schools/courses/macle-h5/ch02.html"}]}}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#macle-h5/ch02" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">EthioTech Schools</span>
+        <span class="brand-sub">MACLE H5</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#macle-h5/ch02">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">MACLE H5 &bull; Module 1: H5 Mini-Program Basics</div>
+      <article><h1>Chapter 2: H5 Config &amp; JSSDK</h1>
+<div class="w3-panel w3-intro"><p>Every H5 Mini-Program requires <code class="w3-codespan">project.config.json</code>, <code class="w3-codespan">app-config.json</code>, <code class="w3-codespan">.macle.config.json</code>, and <code class="w3-codespan">index.html</code> to configure routing, permissions, and native JSSDK bridges.</p></div>
+<h2>In This Chapter</h2>
+<ul class="w3-ul-disc">
+<li>Required H5 Root Files</li>
+<li>Calling <code class="w3-codespan">ma.miniProgram</code> &amp; Native APIs</li>
+</ul>
+<hr class="w3-hr" />
+<h2>Required Root Files</h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-text">/
+├── project.config.json   # Project metadata &amp; AppID
+├── app-config.json       # Window &amp; page configuration
+├── .macle.config.json    # H5 build &amp; entry URL config
+└── index.html            # Web SPA entry loading Macle JSSDK</div>
+        </div>
+      
+<h2>Calling JSSDK APIs</h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-javascript">ma.miniProgram.getEnv((res) =&gt; {
+  console.log("Running in Macle:", res.miniprogram);
+});</div>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

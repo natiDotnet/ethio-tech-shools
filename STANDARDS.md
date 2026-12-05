@@ -60,7 +60,18 @@ All UI additions and page layouts must support both desktop (`> 900px`), tablet 
 
 ---
 
-## 5. Definition of Done (PR Checklist)
+## 5. SEO, GEO & AI Agent Search Standards
+
+To maximize visibility in both traditional search engines (Google, Bing) and AI answer engines / coding agents (ChatGPT, Claude, Perplexity, Gemini):
+
+- **Static Pre-Rendered Pages**: `npm run build` generates crawlable HTML pages (`site/courses/<courseId>/<chapterId>.html`) with unique `<title>`, `<meta name="description">`, `<link rel="canonical">`, OpenGraph, and `schema.org` `TechArticle` + `BreadcrumbList` JSON-LD.
+- **GEO / Agent Discovery (`llms.txt` & `llms-full.txt`)**: `build.js` auto-generates `/llms.txt` (structured course/chapter index) and `/llms-full.txt` (full Markdown knowledge base) from `content/courses/`.
+- **Sitemap & Crawlers**: `/sitemap.xml` and `/robots.txt` are generated on build and explicitly allow search crawlers and AI bots (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`).
+- **Authoring Impact**: Because `<meta name="description">` and `llms.txt` are extracted from each chapter's top `> ...` blockquote, keep every chapter's short explanation concise (120–160 characters ideal) and keyword-clear.
+
+---
+
+## 6. Definition of Done (PR Checklist)
 
 Before committing any change, run:
 

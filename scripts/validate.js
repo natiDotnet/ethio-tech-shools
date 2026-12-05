@@ -174,6 +174,25 @@ if (!appJs.includes('escapeHtml(ch.title)')) {
   fail('site/js/app.js must escape ch.title with escapeHtml() in renderSidebar().');
 }
 
+// 6. Validate SEO & GEO / Agent artifacts
+const SITE_DIR = path.join(ROOT, 'site');
+for (const artifact of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt']) {
+  if (!fs.existsSync(path.join(SITE_DIR, artifact))) {
+    fail(`Missing SEO/GEO artifact: site/${artifact}. Run "npm run build".`);
+  }
+}
+for (const course of catalog.courses || []) {
+  const c = JSON.parse(fs.readFileSync(path.join(COURSES_DIR, course.path, 'chapters.json'), 'utf8'));
+  for (const sec of c.sections || []) {
+    for (const ch of sec.chapters || []) {
+      const staticHtml = path.join(SITE_DIR, 'courses', course.id, `${ch.id}.html`);
+      if (!fs.existsSync(staticHtml)) {
+        fail(`Missing static SEO page: site/courses/${course.id}/${ch.id}.html`);
+      }
+    }
+  }
+}
+
 function reportAndExit(courseTotal, chapterTotal) {
   if (warnings.length > 0) {
     console.log('WARNINGS:');

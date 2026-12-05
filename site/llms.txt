@@ -1,0 +1,122 @@
+# EthioTech Schools
+
+> Developer tutorials for Ethiopian tech platforms (Macle Native DSL, Macle H5 + JSSDK).
+
+- Interactive Platform: https://ethiotech.schools/
+- Full Knowledge Base: https://ethiotech.schools/llms-full.txt
+
+## Macle Native DSL (`macle-dsl`)
+Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.
+
+### Module 1: Introduction & Fundamentals
+- [1. Macle Introduction](https://ethiotech.schools/courses/macle-dsl/ch01.html): Macle is a mini-program framework that lets you build fast, lightweight mobile apps that run inside a host Super App (like Telebirr) using MAML, MASS, and JavaScript.
+- [2. Project Structure](https://ethiotech.schools/courses/macle-dsl/ch02.html): Every Macle mini-program follows a strict folder layout: global config files sit at the root, and each page is a matching 4-file unit (.maml, .mass, .js, .json).
+- [3. app.json Pages](https://ethiotech.schools/courses/macle-dsl/ch03.html): The pages array in app.json registers every screen in your mini-program; the first path in the list automatically becomes your app’s home page.
+- [4. app.json Window](https://ethiotech.schools/courses/macle-dsl/ch04.html): The window object in app.json controls the default top navigation bar color, title text, and background appearance across all pages.
+- [5. app.json TabBar](https://ethiotech.schools/courses/macle-dsl/ch05.html): The tabBar section in app.json creates a persistent bottom navigation bar with 2 to 5 tabs, custom icons, and active highlight colors.
+- [6. app.js App Lifecycle](https://ethiotech.schools/courses/macle-dsl/ch06.html): app.js is the entry point of your mini-program. It registers global lifecycle hooks (onLaunch, onShow, onHide, onError) that run for the entire app.
+- [7. Global Data](https://ethiotech.schools/courses/macle-dsl/ch07.html): globalData in app.js lets you store shared state (like user info or theme settings) and read or update it from any page using getApp().
+
+### Module 2: Page Config & Lifecycle
+- [8. page.json Configuration](https://ethiotech.schools/courses/macle-dsl/ch08.html): A page’s .json file overrides the global window settings from app.json for that single page—such as changing the title bar color or enabling pull-down refresh.
+- [9. Page() Lifecycle Hooks](https://ethiotech.schools/courses/macle-dsl/ch09.html): Every page .js file uses Page() to register lifecycle hooks (onLoad, onShow, onReady, onHide, onUnload) that run as the user opens, views, or leaves the page.
+- [10. Pull-Down Refresh](https://ethiotech.schools/courses/macle-dsl/ch10.html): Macle provides built-in page hooks for onPullDownRefresh() (swipe down to reload) and onReachBottom() (infinite scroll when reaching the bottom).
+
+### Module 3: MAML Template Syntax
+- [11. MAML Data Binding](https://ethiotech.schools/courses/macle-dsl/ch11.html): Data binding connects your JavaScript Page.data to your .maml template using double curly braces {{ }} so the UI updates automatically when data changes.
+- [12. MAML Expressions](https://ethiotech.schools/courses/macle-dsl/ch12.html): Inside {{ }} bindings, MAML supports simple JavaScript-like expressions—including math, string concatenation, and ternary (? :) conditions.
+- [13. MAML ma:if Conditionals](https://ethiotech.schools/courses/macle-dsl/ch13.html): Conditional rendering (ma:if, ma:elif, ma:else) lets you show or remove sections of MAML markup based on your page data.
+- [14. MAML <block> Tag](https://ethiotech.schools/courses/macle-dsl/ch14.html): <block> is a non-rendering logical wrapper tag. Use it to group multiple sibling components under a single ma:if or ma:for without adding extra <view> nodes.
+- [15. MAML ma:for Loops](https://ethiotech.schools/courses/macle-dsl/ch15.html): ma:for repeats a component for every item in an array, giving you item (current element) and index (current position) inside the loop.
+- [16. MAML ma:key](https://ethiotech.schools/courses/macle-dsl/ch16.html): ma:key gives each item in a ma:for list a unique identifier so Macle can re-order or update list items efficiently without losing input or toggle state.
+- [17. MAML Templates](https://ethiotech.schools/courses/macle-dsl/ch17.html): MAML <template> blocks let you define reusable UI snippets and import them across pages using <import> or <include>.
+
+### Module 4: View Containers
+- [18. <view> Container](https://ethiotech.schools/courses/macle-dsl/ch18.html): <view> is the fundamental block container in Macle (just like <div> in HTML). You use it to group elements, build cards, and create Flexbox layouts.
+- [19. <scroll-view> Vertical](https://ethiotech.schools/courses/macle-dsl/ch19.html): Vertical <scroll-view> creates an independently scrollable column inside your page. It requires a fixed height in MASS to know when to scroll.
+- [20. <scroll-view> Horizontal](https://ethiotech.schools/courses/macle-dsl/ch20.html): Horizontal <scroll-view> (scroll-x="true") lets users swipe left and right through category chips, product cards, or image strips.
+- [21. <swiper> Carousels](https://ethiotech.schools/courses/macle-dsl/ch21.html): <swiper> is a built-in touch carousel container for hero banners and onboarding slides, with support for autoplay, indicator dots, and looping.
+- [22. <swiper-item>](https://ethiotech.schools/courses/macle-dsl/ch22.html): <swiper-item> represents a single slide inside a <swiper> carousel. Its width and height automatically stretch to 100% of the parent <swiper>.
+- [23. <cover-view> & <cover-image>](https://ethiotech.schools/courses/macle-dsl/ch23.html): <cover-view> and <cover-image> allow you to float text, badges, and buttons on top of native components like <video> and <map>.
+
+### Module 5: Basic Content Elements
+- [24. <text> Element](https://ethiotech.schools/courses/macle-dsl/ch24.html): <text> displays inline text in MAML. Unlike plain text inside <view>, <text> supports long-press selection, preserved spaces, and HTML entity decoding.
+- [25. <icon> Element](https://ethiotech.schools/courses/macle-dsl/ch25.html): <icon> renders crisp built-in system status icons (such as success, info, warn, waiting, and search) without needing external image files.
+- [26. <rich-text> Element](https://ethiotech.schools/courses/macle-dsl/ch26.html): <rich-text> renders formatted HTML strings or structured node arrays (headings, bold text, links, lists) safely inside a mini-program page.
+- [27. <progress> Bar](https://ethiotech.schools/courses/macle-dsl/ch27.html): <progress> displays a horizontal progress bar for file uploads, downloads, or multi-step workflows, with customizable colors and percentage labels.
+
+### Module 6: Form Controls & Inputs
+- [28. <button> Element](https://ethiotech.schools/courses/macle-dsl/ch28.html): <button> triggers user actions in Macle and comes with built-in visual styles (primary, default, warn), sizes, disabled states, and loading spinners.
+- [29. <input> Element](https://ethiotech.schools/courses/macle-dsl/ch29.html): <input> captures single-line user input and automatically adapts the mobile keyboard for text, numbers, decimals, ID cards, or masked passwords.
+- [30. <textarea> Element](https://ethiotech.schools/courses/macle-dsl/ch30.html): <textarea> provides a multi-line text box for comments, addresses, or feedback, with support for auto-height and character limits (maxlength).
+- [31. <form> Container](https://ethiotech.schools/courses/macle-dsl/ch31.html): <form> wraps multiple input controls and collects all named field values together when the user taps a submit or reset button.
+- [32. <checkbox> & Group](https://ethiotech.schools/courses/macle-dsl/ch32.html): <checkbox-group> and <checkbox> let users select multiple options from a list and notify your page JS via bindchange with the selected values.
+- [33. <radio> & Group](https://ethiotech.schools/courses/macle-dsl/ch33.html): <radio-group> and <radio> let users pick exactly one option from a mutually exclusive list.
+- [34. <switch> Element](https://ethiotech.schools/courses/macle-dsl/ch34.html): <switch> renders a native-feeling boolean on/off toggle (or checkbox style) for settings like notifications or dark mode.
+- [35. <slider> Element](https://ethiotech.schools/courses/macle-dsl/ch35.html): <slider> lets users pick a numeric value by dragging a thumb along a track with configurable min, max, and step intervals.
+- [36. <picker> Selector](https://ethiotech.schools/courses/macle-dsl/ch36.html): <picker> opens a native bottom-sheet wheel selector for choosing from custom lists, dates, times, or regions.
+- [37. <picker-view> & Column](https://ethiotech.schools/courses/macle-dsl/ch37.html): <picker-view> embeds an inline scrolling wheel selector directly inside your page layout rather than popping up from the bottom.
+- [38. <label> Element](https://ethiotech.schools/courses/macle-dsl/ch38.html): <label> improves form usability and accessibility by linking a text label to a <checkbox>, <radio>, or <switch> so tapping the text toggles the control.
+
+### Module 7: Navigation & Media
+- [39. <navigator> Element](https://ethiotech.schools/courses/macle-dsl/ch39.html): <navigator> creates declarative page links in MAML (like HTML’s <a> tag), supporting push navigation, redirects, tab switching, and URL query parameters.
+- [40. <image> Element](https://ethiotech.schools/courses/macle-dsl/ch40.html): <image> displays JPG, PNG, SVG, and GIF images in MAML, with mode options (aspectFit, aspectFill, widthFix) to control cropping and scaling.
+- [41. <video> Element](https://ethiotech.schools/courses/macle-dsl/ch41.html): <video> embeds a native video player with playback controls, fullscreen support, and programmatic control via ma.createVideoContext().
+- [42. <audio> Element](https://ethiotech.schools/courses/macle-dsl/ch42.html): <audio> plays music or voice clips inside your page and can be controlled from JavaScript using ma.createAudioContext().
+- [43. <camera> Element](https://ethiotech.schools/courses/macle-dsl/ch43.html): <camera> embeds the device camera directly inside your MAML layout for taking photos, recording video, or scanning QR codes.
+- [44. <web-view> Element](https://ethiotech.schools/courses/macle-dsl/ch44.html): <web-view> hosts an external H5 web page inside your mini-program, automatically filling the entire screen and supporting page messaging.
+- [45. <page-meta> Element](https://ethiotech.schools/courses/macle-dsl/ch45.html): <page-meta> is a special root node that lets you dynamically update page-level properties like background color and root font size from MAML.
+- [46. <map> Element](https://ethiotech.schools/courses/macle-dsl/ch46.html): <map> renders an interactive map with markers, user location, and zoom controls, paired with ma.createMapContext().
+
+### Module 8: MASS Style Sheets
+- [47. MASS Intro & rpx](https://ethiotech.schools/courses/macle-dsl/ch47.html): MASS (Macle Style Sheets) styles MAML components using CSS syntax plus rpx (responsive pixels), where every phone screen width equals 750rpx.
+- [48. MASS Selectors](https://ethiotech.schools/courses/macle-dsl/ch48.html): MASS supports class, ID, element, and grouped selectors so you can target components cleanly while keeping styles scoped to each page.
+- [49. MASS @import](https://ethiotech.schools/courses/macle-dsl/ch49.html): @import lets you split shared colors, typography, and spacing into reusable .mass files and import them into app.mass or any page.
+- [50. MASS Flexbox](https://ethiotech.schools/courses/macle-dsl/ch50.html): Flexbox (display: flex) is the primary layout system in MASS for aligning rows, columns, cards, and responsive grids.
+
+### Module 9: SJS (Safe JavaScript)
+- [51. SJS Introduction](https://ethiotech.schools/courses/macle-dsl/ch51.html): SJS (Safe JavaScript) is a lightweight scripting language that runs directly in the Rendering Layer to format data or drive animations without bridge lag.
+- [52. SJS Syntax & Limits](https://ethiotech.schools/courses/macle-dsl/ch52.html): SJS uses an ES5-compatible subset (var, function, module.exports) and is isolated from ma.* APIs so it remains fast and safe on the view thread.
+- [53. SJS Response Events](https://ethiotech.schools/courses/macle-dsl/ch53.html): SJS response events let you handle touchstart and touchmove gestures directly on the rendering thread using instance.setStyle() for smooth 60fps UI.
+- [54. SJS to Logic Bridge](https://ethiotech.schools/courses/macle-dsl/ch54.html): When an SJS gesture finishes on the rendering layer, ownerInstance.callMethod() bridges back to call a method on your Page() in the Logic Layer.
+
+### Module 10: State & Events
+- [55. Event Handling (bind/catch)](https://ethiotech.schools/courses/macle-dsl/ch55.html): Macle event attributes connect UI taps to Page JS functions: bindtap lets the event bubble up to parent views, while catchtap stops bubbling.
+- [56. Event Object & dataset](https://ethiotech.schools/courses/macle-dsl/ch56.html): HTML-style data-* attributes let you attach custom values (like item IDs or names) to MAML elements and read them in event.currentTarget.dataset.
+- [57. this.setData() Rules](https://ethiotech.schools/courses/macle-dsl/ch57.html): this.setData() is the bridge that updates your UI from Page JS. Batch updates together and keep payloads under 1024 KB to avoid lag.
+
+### Module 11: Core Platform APIs
+- [58. Routing APIs](https://ethiotech.schools/courses/macle-dsl/ch58.html): Macle’s routing APIs (ma.navigateTo, ma.redirectTo, ma.switchTab, ma.navigateBack) let you navigate between pages programmatically from JS.
+- [59. Feedback APIs](https://ethiotech.schools/courses/macle-dsl/ch59.html): Interactive feedback APIs (ma.showToast, ma.showModal, ma.showLoading) display native alerts, loading spinners, and confirmation dialogs.
+- [60. Local Storage APIs](https://ethiotech.schools/courses/macle-dsl/ch60.html): Local storage APIs (ma.setStorage, ma.getStorage, ma.removeStorage) persist small key-value data on the user’s device across sessions.
+- [61. Network Requests](https://ethiotech.schools/courses/macle-dsl/ch61.html): ma.request() sends HTTPS network requests to your backend APIs with custom headers, HTTP methods, and success/fail callbacks.
+- [62. WebSockets](https://ethiotech.schools/courses/macle-dsl/ch62.html): Macle WebSocket APIs (ma.connectSocket, ma.sendSocketMessage, ma.onSocketMessage) enable real-time, two-way communication for chat or live updates.
+
+### Module 12: Custom Components
+- [63. Component Setup](https://ethiotech.schools/courses/macle-dsl/ch63.html): Custom components let you package reusable UI and logic using Component(), then register them in any page’s .json via usingComponents.
+- [64. properties & data](https://ethiotech.schools/courses/macle-dsl/ch64.html): Inside Component(), properties defines the public inputs passed from a parent page, while data holds the component’s private internal state.
+- [65. Component <slot>](https://ethiotech.schools/courses/macle-dsl/ch65.html): <slot> lets a parent page inject custom MAML markup inside a custom component, supporting both single default slots and multiple named slots.
+- [66. Custom Events](https://ethiotech.schools/courses/macle-dsl/ch66.html): Custom components communicate back to their parent page by calling this.triggerEvent("eventName", detail), which the parent listens to with bindeventName.
+
+### Module 13: Subpackages & Launch
+- [67. Subpackages (subPackages)](https://ethiotech.schools/courses/macle-dsl/ch67.html): Subpackages (subPackages in app.json) split your mini-program into smaller bundles so users only download the main package at first launch.
+- [68. Preload Rules (preloadRule)](https://ethiotech.schools/courses/macle-dsl/ch68.html): preloadRule in app.json downloads subpackages silently in the background when a user visits a specific page, making navigation feel instant.
+- [69. Security Rules](https://ethiotech.schools/courses/macle-dsl/ch69.html): Macle security rules protect user data: keep secrets on your backend, enforce HTTPS/WSS, and validate all inputs server-side.
+- [70. Building & Release](https://ethiotech.schools/courses/macle-dsl/ch70.html): Preparing a Macle mini-program for launch involves signing with an RSA private key (signSetting), packing app.zip, and testing in the Super App portal.
+
+### Module 14: Extended ma.* APIs
+- [71. ma.* System & Base](https://ethiotech.schools/courses/macle-dsl/ch71.html): System & Base APIs (ma.getSystemInfoSync, ma.canIUse, ma.getUpdateManager) let your app inspect device dimensions, check API support, and manage updates.
+- [72. ma.* Media & Camera](https://ethiotech.schools/courses/macle-dsl/ch72.html): Media & Camera APIs (ma.chooseImage, ma.previewImage, ma.createCameraContext) give your mini-program access to photos, video, audio, and the camera.
+- [73. ma.* File System](https://ethiotech.schools/courses/macle-dsl/ch73.html): File System APIs (ma.getFileSystemManager(), ma.downloadFile, ma.uploadFile) let your app read, write, download, upload, and open documents locally.
+- [74. ma.* Device & Scan](https://ethiotech.schools/courses/macle-dsl/ch74.html): Device APIs (ma.scanCode, ma.getClipboardData, ma.getBatteryInfo, ma.makePhoneCall) integrate QR scanning, clipboard, battery, and phone calls.
+- [75. ma.* Location & Map](https://ethiotech.schools/courses/macle-dsl/ch75.html): Location APIs (ma.getLocation, ma.createMapContext) retrieve GPS coordinates and control interactive maps inside your mini-program.
+- [76. ma.* Bluetooth (BLE)](https://ethiotech.schools/courses/macle-dsl/ch76.html): Bluetooth Low Energy (BLE) APIs (ma.openBluetoothAdapter, ma.createBLEConnection) let your mini-program discover, connect to, and communicate with nearby BLE hardware.
+- [77. ma.* Auth & Payment](https://ethiotech.schools/courses/macle-dsl/ch77.html): Auth & Payment APIs (ma.getAuthCode, ma.getOpenUserInfo, ma.tradePay) connect your mini-program to Super App user login and checkout.
+- [78. ma.* API Quick Index](https://ethiotech.schools/courses/macle-dsl/ch78.html): This quick index groups all core and extended ma.* APIs by category so you can find the right interface in seconds.
+
+## Macle H5 + JSSDK (`macle-h5`)
+Build web-based mini-programs using HTML5 and the Macle JSSDK.
+
+### Module 1: H5 Mini-Program Basics
+- [1. H5 Mini-Program Intro](https://ethiotech.schools/courses/macle-h5/ch01.html): An H5 Mini-Program lets you run an existing web SPA (HTML/CSS/JS, Vue, or React) inside Macle's WebView container while calling native ma.* capabilities through the Macle JSSDK.
+- [2. H5 Config & JSSDK](https://ethiotech.schools/courses/macle-h5/ch02.html): Every H5 Mini-Program requires project.config.json, app-config.json, .macle.config.json, and index.html to configure routing, permissions, and native JSSDK bridges.

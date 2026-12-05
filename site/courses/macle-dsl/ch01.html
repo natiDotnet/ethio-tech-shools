@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Macle Introduction — Macle Native DSL | EthioTech Schools</title>
+  <meta name="description" content="Macle is a mini-program framework that lets you build fast, lightweight mobile apps that run inside a host Super App (like Telebirr) using MAML, MASS, and JavaScript." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ethiotech.schools/courses/macle-dsl/ch01.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="1. Macle Introduction — Macle Native DSL | EthioTech Schools" />
+  <meta property="og:description" content="Macle is a mini-program framework that lets you build fast, lightweight mobile apps that run inside a host Super App (like Telebirr) using MAML, MASS, and JavaScript." />
+  <meta property="og:url" content="https://ethiotech.schools/courses/macle-dsl/ch01.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="1. Macle Introduction — Macle Native DSL | EthioTech Schools" />
+  <meta name="twitter:description" content="Macle is a mini-program framework that lets you build fast, lightweight mobile apps that run inside a host Super App (like Telebirr) using MAML, MASS, and JavaScript." />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"1. Macle Introduction","description":"Macle is a mini-program framework that lets you build fast, lightweight mobile apps that run inside a host Super App (like Telebirr) using MAML, MASS, and JavaScript.","proficiencyLevel":"Beginner","isPartOf":{"@type":"Course","name":"Macle Native DSL","description":"Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.","provider":{"@type":"Organization","name":"EthioTech Schools"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EthioTech Schools","item":"https://ethiotech.schools/"},{"@type":"ListItem","position":2,"name":"Macle Native DSL","item":"https://ethiotech.schools/#macle-dsl/ch01"},{"@type":"ListItem","position":3,"name":"1. Macle Introduction","item":"https://ethiotech.schools/courses/macle-dsl/ch01.html"}]}}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#macle-dsl/ch01" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">EthioTech Schools</span>
+        <span class="brand-sub">MACLE DSL</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#macle-dsl/ch01">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">MACLE DSL &bull; Module 1: Introduction &amp; Fundamentals</div>
+      <article><h1>Chapter 1: Macle Introduction</h1>
+<div class="w3-panel w3-intro"><p>Macle is a mini-program framework that lets you build fast, lightweight mobile apps that run inside a host Super App (like Telebirr) using MAML, MASS, and JavaScript.</p></div>
+<h2>In This Chapter</h2>
+<ul class="w3-ul-disc">
+<li>Overview of Macle Mini-Programs</li>
+<li>Dual-Thread Model (Rendering Layer vs. Logic Layer)</li>
+<li>Telebirr Super App Context</li>
+</ul>
+<h2>What is Macle?</h2>
+<p>Macle is a Mini-Program platform for building lightweight mobile applications that run inside host Super Apps (such as <strong>Telebirr</strong>) without separate app-store downloads.</p>
+<div class="w3-responsive"><table class="ws-table-all"><thead><tr><th>Web Concept</th><th>Macle Equivalent</th><th>Extension</th></tr></thead><tbody><tr><td>HTML</td><td>MAML</td><td><code class="w3-codespan">.maml</code></td></tr><tr><td>CSS</td><td>MASS</td><td><code class="w3-codespan">.mass</code></td></tr><tr><td>JS</td><td>Page/App JS + SJS</td><td><code class="w3-codespan">.js</code>, <code class="w3-codespan">.sjs</code></td></tr><tr><td>Config</td><td>JSON</td><td><code class="w3-codespan">.json</code></td></tr></tbody></table></div>
+<h2>Dual-Thread Model</h2>
+<ol class="w3-ol">
+<li><strong>Rendering Layer</strong>: Displays MAML + MASS and executes SJS.</li>
+<li><strong>Logic Layer</strong>: Runs JavaScript (<code class="w3-codespan">App()</code>, <code class="w3-codespan">Page()</code>, <code class="w3-codespan">ma.*</code> APIs).</li>
+</ol>
+<div class="w3-panel w3-note"><p><strong>NOTE:</strong> The Logic Layer has no browser DOM (<code class="w3-codespan">document</code>). Always update the UI with <code class="w3-codespan">this.setData()</code>.</p></div>
+
+        <div class="w3-example">
+          <h3>Example: Hello Macle</h3>
+          <div class="w3-code notranslate htmlHigh">&lt;view class="card"&gt;
+  &lt;text class="title"&gt;Welcome to Macle!&lt;/text&gt;
+  &lt;text class="sub"&gt;Dual-thread mini-program architecture.&lt;/text&gt;
+&lt;/view&gt;</div>
+          <button class="w3-btn tryit-btn" onclick="openTryIt('macle-dsl-ch01-ex-1')">Try it Yourself &raquo;</button>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

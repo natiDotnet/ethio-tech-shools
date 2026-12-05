@@ -222,29 +222,150 @@ function markdownToHtml(md, chapterId) {
   return out.join('\n');
 }
 
+const SITE_DIR = path.join(ROOT, 'site');
+const SITE_COURSES_DIR = path.join(SITE_DIR, 'courses');
+const BASE_URL = process.env.SITE_BASE_URL || 'https://ethiotech.schools';
+const TODAY = new Date().toISOString().slice(0, 10);
+
+function extractSummary(md) {
+  const match = md.replace(/\r\n/g, '\n').match(/^>\s*(.+)$/m);
+  return match ? match[1].replace(/`/g, '').trim() : 'Interactive developer tutorial on EthioTech Schools.';
+}
+
+function renderStaticChapterHtml(courseMeta, sectionTitle, ch, summary, bodyHtml) {
+  const canonical = `${BASE_URL}/courses/${courseMeta.id}/${ch.id}.html`;
+  const pageTitle = `${ch.title} — ${courseMeta.title} | ${catalog.platformTitle}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: ch.title,
+    description: summary,
+    proficiencyLevel: 'Beginner',
+    isPartOf: {
+      '@type': 'Course',
+      name: courseMeta.title,
+      description: courseMeta.description,
+      provider: {
+        '@type': 'Organization',
+        name: catalog.platformTitle
+      }
+    },
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: catalog.platformTitle, item: `${BASE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: courseMeta.title, item: `${BASE_URL}/#${courseMeta.id}/ch01` },
+        { '@type': 'ListItem', position: 3, name: ch.title, item: canonical }
+      ]
+    }
+  };
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(pageTitle)}</title>
+  <meta name="description" content="${escapeHtml(summary)}" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="${escapeHtml(canonical)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="${escapeHtml(pageTitle)}" />
+  <meta property="og:description" content="${escapeHtml(summary)}" />
+  <meta property="og:url" content="${escapeHtml(canonical)}" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
+  <meta name="twitter:description" content="${escapeHtml(summary)}" />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#${escapeHtml(courseMeta.id)}/${escapeHtml(ch.id)}" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">${escapeHtml(catalog.platformTitle)}</span>
+        <span class="brand-sub">${escapeHtml(courseMeta.shortTitle)}</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#${escapeHtml(courseMeta.id)}/${escapeHtml(ch.id)}">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">${escapeHtml(courseMeta.shortTitle)} &bull; ${escapeHtml(sectionTitle)}</div>
+      <article>${bodyHtml}</article>
+    </main>
+  </div>
+</body>
+</html>
+`;
+}
+
 const compiledCourses = {};
+const sitemapUrls = [
+  { loc: `${BASE_URL}/`, priority: '1.0' },
+  { loc: `${BASE_URL}/llms.txt`, priority: '0.9' },
+  { loc: `${BASE_URL}/llms-full.txt`, priority: '0.8' }
+];
+const llmsIndexLines = [
+  `# ${catalog.platformTitle}`,
+  '',
+  `> Developer tutorials for Ethiopian tech platforms (Macle Native DSL, Macle H5 + JSSDK).`,
+  '',
+  `- Interactive Platform: ${BASE_URL}/`,
+  `- Full Knowledge Base: ${BASE_URL}/llms-full.txt`,
+  ''
+];
+const llmsFullLines = [`# ${catalog.platformTitle} — Complete Knowledge Base\n`];
 let totalChapters = 0;
 
 for (const courseMeta of catalog.courses) {
   const courseDir = path.join(COURSES_DIR, courseMeta.path);
   const chaptersDir = path.join(courseDir, 'chapters');
+  const outCourseDir = path.join(SITE_COURSES_DIR, courseMeta.id);
+  fs.mkdirSync(outCourseDir, { recursive: true });
+
   const manifest = JSON.parse(
     fs.readFileSync(path.join(courseDir, 'chapters.json'), 'utf8')
   );
 
+  llmsIndexLines.push(`## ${courseMeta.title} (\`${courseMeta.id}\`)`);
+  llmsIndexLines.push(`${courseMeta.description}\n`);
+  llmsFullLines.push(`\n# Course: ${courseMeta.title}\n${courseMeta.description}\n`);
+
   const compiledChapters = {};
   for (const section of manifest.sections) {
+    llmsIndexLines.push(`### ${section.title}`);
     for (const ch of section.chapters) {
       const mdPath = path.join(chaptersDir, ch.file);
       const md = fs.readFileSync(mdPath, 'utf8');
+      const summary = extractSummary(md);
+      const bodyHtml = markdownToHtml(md, `${courseMeta.id}-${ch.id}`);
+
       compiledChapters[ch.id] = {
         id: ch.id,
         title: ch.title,
         section: section.title,
-        html: markdownToHtml(md, `${courseMeta.id}-${ch.id}`)
+        summary,
+        html: bodyHtml
       };
+
+      // Write static crawlable HTML page
+      fs.writeFileSync(
+        path.join(outCourseDir, `${ch.id}.html`),
+        renderStaticChapterHtml(courseMeta, section.title, ch, summary, bodyHtml),
+        'utf8'
+      );
+
+      sitemapUrls.push({
+        loc: `${BASE_URL}/courses/${courseMeta.id}/${ch.id}.html`,
+        priority: '0.8'
+      });
+
+      llmsIndexLines.push(`- [${ch.title}](${BASE_URL}/courses/${courseMeta.id}/${ch.id}.html): ${summary}`);
+      llmsFullLines.push(`\n---\nURL: ${BASE_URL}/courses/${courseMeta.id}/${ch.id}.html\n\n${md.trim()}\n`);
       totalChapters++;
     }
+    llmsIndexLines.push('');
   }
 
   compiledCourses[courseMeta.id] = {
@@ -277,6 +398,45 @@ fs.writeFileSync(
   'utf8'
 );
 
+// Write SEO & GEO artifacts
+fs.writeFileSync(path.join(SITE_DIR, 'llms.txt'), llmsIndexLines.join('\n'), 'utf8');
+fs.writeFileSync(path.join(SITE_DIR, 'llms-full.txt'), llmsFullLines.join('\n'), 'utf8');
+
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls
+  .map(
+    (u) => `  <url>
+    <loc>${escapeHtml(u.loc)}</loc>
+    <lastmod>${TODAY}</lastmod>
+    <priority>${u.priority}</priority>
+  </url>`
+  )
+  .join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(SITE_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+
+const robotsTxt = `User-agent: *
+Allow: /
+
+# Explicitly welcome AI Search & GEO Agents
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: ${BASE_URL}/sitemap.xml
+`;
+fs.writeFileSync(path.join(SITE_DIR, 'robots.txt'), robotsTxt, 'utf8');
+
 console.log(
-  `Built ${catalog.courses.length} courses, ${totalChapters} chapters, and ${Object.keys(tryItExamples).length} Try-It examples.`
+  `Built ${catalog.courses.length} courses, ${totalChapters} chapters (+ static HTML, sitemap.xml, robots.txt, llms.txt), and ${Object.keys(tryItExamples).length} Try-It examples.`
 );

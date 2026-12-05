@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>52. SJS Syntax &amp; Limits — Macle Native DSL | EthioTech Schools</title>
+  <meta name="description" content="SJS uses an ES5-compatible subset (var, function, module.exports) and is isolated from ma.* APIs so it remains fast and safe on the view thread." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ethiotech.schools/courses/macle-dsl/ch52.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="52. SJS Syntax &amp; Limits — Macle Native DSL | EthioTech Schools" />
+  <meta property="og:description" content="SJS uses an ES5-compatible subset (var, function, module.exports) and is isolated from ma.* APIs so it remains fast and safe on the view thread." />
+  <meta property="og:url" content="https://ethiotech.schools/courses/macle-dsl/ch52.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="52. SJS Syntax &amp; Limits — Macle Native DSL | EthioTech Schools" />
+  <meta name="twitter:description" content="SJS uses an ES5-compatible subset (var, function, module.exports) and is isolated from ma.* APIs so it remains fast and safe on the view thread." />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"52. SJS Syntax & Limits","description":"SJS uses an ES5-compatible subset (var, function, module.exports) and is isolated from ma.* APIs so it remains fast and safe on the view thread.","proficiencyLevel":"Beginner","isPartOf":{"@type":"Course","name":"Macle Native DSL","description":"Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.","provider":{"@type":"Organization","name":"EthioTech Schools"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EthioTech Schools","item":"https://ethiotech.schools/"},{"@type":"ListItem","position":2,"name":"Macle Native DSL","item":"https://ethiotech.schools/#macle-dsl/ch01"},{"@type":"ListItem","position":3,"name":"52. SJS Syntax & Limits","item":"https://ethiotech.schools/courses/macle-dsl/ch52.html"}]}}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#macle-dsl/ch52" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">EthioTech Schools</span>
+        <span class="brand-sub">MACLE DSL</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#macle-dsl/ch52">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">MACLE DSL &bull; Module 9: SJS (Safe JavaScript)</div>
+      <article><h1>Chapter 52: SJS Syntax &amp; Limitations</h1>
+<div class="w3-panel w3-intro"><p>SJS uses an ES5-compatible subset (<code class="w3-codespan">var</code>, <code class="w3-codespan">function</code>, <code class="w3-codespan">module.exports</code>) and is isolated from <code class="w3-codespan">ma.*</code> APIs so it remains fast and safe on the view thread.</p></div>
+<h2>In This Chapter</h2>
+<ul class="w3-ul-disc">
+<li>ES5 Subset &amp; <code class="w3-codespan">module.exports</code></li>
+</ul>
+<h2>Example</h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-javascript">// helper.sjs
+var format = function(v) { return "ETB " + v; };
+module.exports = { format: format };</div>
+        </div>
+      
+<div class="w3-panel w3-note"><p><strong>NOTE:</strong> SJS uses ES5 (<code class="w3-codespan">var</code>, <code class="w3-codespan">function</code>) and cannot call <code class="w3-codespan">ma.*</code> APIs.</p></div></article>
+    </main>
+  </div>
+</body>
+</html>

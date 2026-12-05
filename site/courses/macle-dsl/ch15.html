@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15. MAML ma:for Loops — Macle Native DSL | EthioTech Schools</title>
+  <meta name="description" content="ma:for repeats a component for every item in an array, giving you item (current element) and index (current position) inside the loop." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ethiotech.schools/courses/macle-dsl/ch15.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="15. MAML ma:for Loops — Macle Native DSL | EthioTech Schools" />
+  <meta property="og:description" content="ma:for repeats a component for every item in an array, giving you item (current element) and index (current position) inside the loop." />
+  <meta property="og:url" content="https://ethiotech.schools/courses/macle-dsl/ch15.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="15. MAML ma:for Loops — Macle Native DSL | EthioTech Schools" />
+  <meta name="twitter:description" content="ma:for repeats a component for every item in an array, giving you item (current element) and index (current position) inside the loop." />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"15. MAML ma:for Loops","description":"ma:for repeats a component for every item in an array, giving you item (current element) and index (current position) inside the loop.","proficiencyLevel":"Beginner","isPartOf":{"@type":"Course","name":"Macle Native DSL","description":"Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.","provider":{"@type":"Organization","name":"EthioTech Schools"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EthioTech Schools","item":"https://ethiotech.schools/"},{"@type":"ListItem","position":2,"name":"Macle Native DSL","item":"https://ethiotech.schools/#macle-dsl/ch01"},{"@type":"ListItem","position":3,"name":"15. MAML ma:for Loops","item":"https://ethiotech.schools/courses/macle-dsl/ch15.html"}]}}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#macle-dsl/ch15" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">EthioTech Schools</span>
+        <span class="brand-sub">MACLE DSL</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#macle-dsl/ch15">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">MACLE DSL &bull; Module 3: MAML Template Syntax</div>
+      <article><h1>Chapter 15: MAML <code class="w3-codespan">ma:for</code> Loops</h1>
+<div class="w3-panel w3-intro"><p><code class="w3-codespan">ma:for</code> repeats a component for every item in an array, giving you <code class="w3-codespan">item</code> (current element) and <code class="w3-codespan">index</code> (current position) inside the loop.</p></div>
+<h2>In This Chapter</h2>
+<ul class="w3-ul-disc">
+<li>Iterating Arrays</li>
+<li>Default <code class="w3-codespan">item</code> and <code class="w3-codespan">index</code> vs. Custom Names</li>
+</ul>
+<h2>Looping with <code class="w3-codespan">ma:for</code></h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-maml">&lt;view ma:for="{{fruits}}" ma:for-index="idx" ma:for-item="fruit" ma:key="*this"&gt;
+  {{idx + 1}}. {{fruit}}
+&lt;/view&gt;</div>
+        </div>
+      
+
+        <div class="w3-example">
+          <h3>Example: Iterating an Array with ma:for</h3>
+          <div class="w3-code notranslate htmlHigh">&lt;view class="list"&gt;
+  &lt;view ma:for="{{fruits}}" ma:key="*this" class="row"&gt;
+    &lt;text&gt;{{index + 1}}. {{item}}&lt;/text&gt;
+  &lt;/view&gt;
+&lt;/view&gt;</div>
+          <button class="w3-btn tryit-btn" onclick="openTryIt('macle-dsl-ch15-ex-15')">Try it Yourself &raquo;</button>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. app.js App Lifecycle — Macle Native DSL | EthioTech Schools</title>
+  <meta name="description" content="app.js is the entry point of your mini-program. It registers global lifecycle hooks (onLaunch, onShow, onHide, onError) that run for the entire app." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ethiotech.schools/courses/macle-dsl/ch06.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="6. app.js App Lifecycle — Macle Native DSL | EthioTech Schools" />
+  <meta property="og:description" content="app.js is the entry point of your mini-program. It registers global lifecycle hooks (onLaunch, onShow, onHide, onError) that run for the entire app." />
+  <meta property="og:url" content="https://ethiotech.schools/courses/macle-dsl/ch06.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="6. app.js App Lifecycle — Macle Native DSL | EthioTech Schools" />
+  <meta name="twitter:description" content="app.js is the entry point of your mini-program. It registers global lifecycle hooks (onLaunch, onShow, onHide, onError) that run for the entire app." />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"6. app.js App Lifecycle","description":"app.js is the entry point of your mini-program. It registers global lifecycle hooks (onLaunch, onShow, onHide, onError) that run for the entire app.","proficiencyLevel":"Beginner","isPartOf":{"@type":"Course","name":"Macle Native DSL","description":"Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.","provider":{"@type":"Organization","name":"EthioTech Schools"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EthioTech Schools","item":"https://ethiotech.schools/"},{"@type":"ListItem","position":2,"name":"Macle Native DSL","item":"https://ethiotech.schools/#macle-dsl/ch01"},{"@type":"ListItem","position":3,"name":"6. app.js App Lifecycle","item":"https://ethiotech.schools/courses/macle-dsl/ch06.html"}]}}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#macle-dsl/ch06" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">EthioTech Schools</span>
+        <span class="brand-sub">MACLE DSL</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#macle-dsl/ch06">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">MACLE DSL &bull; Module 1: Introduction &amp; Fundamentals</div>
+      <article><h1>Chapter 6: <code class="w3-codespan">app.js</code> App Lifecycle</h1>
+<div class="w3-panel w3-intro"><p><code class="w3-codespan">app.js</code> is the entry point of your mini-program. It registers global lifecycle hooks (<code class="w3-codespan">onLaunch</code>, <code class="w3-codespan">onShow</code>, <code class="w3-codespan">onHide</code>, <code class="w3-codespan">onError</code>) that run for the entire app.</p></div>
+<h2>In This Chapter</h2>
+<ul class="w3-ul-disc">
+<li><code class="w3-codespan">App()</code> Registration</li>
+<li><code class="w3-codespan">onLaunch</code>, <code class="w3-codespan">onShow</code>, <code class="w3-codespan">onHide</code>, <code class="w3-codespan">onError</code></li>
+</ul>
+<h2><code class="w3-codespan">app.js</code> Lifecycle Hooks</h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-javascript">App({
+  onLaunch(options) {
+    console.log("App launched", options.scene);
+  },
+  onShow(options) {
+    console.log("App in foreground");
+  },
+  onHide() {
+    console.log("App in background");
+  },
+  onError(msg) {
+    console.error("Global error:", msg);
+  }
+});</div>
+        </div>
+      
+<div class="w3-responsive"><table class="ws-table-all"><thead><tr><th>Hook</th><th>When It Fires</th></tr></thead><tbody><tr><td><code class="w3-codespan">onLaunch</code></td><td>Once when the mini-program initializes</td></tr><tr><td><code class="w3-codespan">onShow</code></td><td>On startup or when returning from background</td></tr><tr><td><code class="w3-codespan">onHide</code></td><td>When the user switches away or locks screen</td></tr><tr><td><code class="w3-codespan">onError</code></td><td>When an uncaught script error occurs</td></tr></tbody></table></div>
+
+        <div class="w3-example">
+          <h3>Example: App Lifecycle Log</h3>
+          <div class="w3-code notranslate htmlHigh">&lt;view class="card"&gt;
+  &lt;text class="h"&gt;App() Lifecycle Order&lt;/text&gt;
+  &lt;text class="step"&gt;1. onLaunch() — Cold start&lt;/text&gt;
+  &lt;text class="step"&gt;2. onShow() — Visible&lt;/text&gt;
+  &lt;text class="step"&gt;3. onHide() — Backgrounded&lt;/text&gt;
+&lt;/view&gt;</div>
+          <button class="w3-btn tryit-btn" onclick="openTryIt('macle-dsl-ch06-ex-6')">Try it Yourself &raquo;</button>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

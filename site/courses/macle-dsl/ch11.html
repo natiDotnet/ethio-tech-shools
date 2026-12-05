@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11. MAML Data Binding — Macle Native DSL | EthioTech Schools</title>
+  <meta name="description" content="Data binding connects your JavaScript Page.data to your .maml template using double curly braces {{ }} so the UI updates automatically when data changes." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ethiotech.schools/courses/macle-dsl/ch11.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="11. MAML Data Binding — Macle Native DSL | EthioTech Schools" />
+  <meta property="og:description" content="Data binding connects your JavaScript Page.data to your .maml template using double curly braces {{ }} so the UI updates automatically when data changes." />
+  <meta property="og:url" content="https://ethiotech.schools/courses/macle-dsl/ch11.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="11. MAML Data Binding — Macle Native DSL | EthioTech Schools" />
+  <meta name="twitter:description" content="Data binding connects your JavaScript Page.data to your .maml template using double curly braces {{ }} so the UI updates automatically when data changes." />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"11. MAML Data Binding","description":"Data binding connects your JavaScript Page.data to your .maml template using double curly braces {{ }} so the UI updates automatically when data changes.","proficiencyLevel":"Beginner","isPartOf":{"@type":"Course","name":"Macle Native DSL","description":"Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.","provider":{"@type":"Organization","name":"EthioTech Schools"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EthioTech Schools","item":"https://ethiotech.schools/"},{"@type":"ListItem","position":2,"name":"Macle Native DSL","item":"https://ethiotech.schools/#macle-dsl/ch01"},{"@type":"ListItem","position":3,"name":"11. MAML Data Binding","item":"https://ethiotech.schools/courses/macle-dsl/ch11.html"}]}}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#macle-dsl/ch11" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">EthioTech Schools</span>
+        <span class="brand-sub">MACLE DSL</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#macle-dsl/ch11">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">MACLE DSL &bull; Module 3: MAML Template Syntax</div>
+      <article><h1>Chapter 11: MAML Data Binding</h1>
+<div class="w3-panel w3-intro"><p>Data binding connects your JavaScript <code class="w3-codespan">Page.data</code> to your <code class="w3-codespan">.maml</code> template using double curly braces <code class="w3-codespan">{{ }}</code> so the UI updates automatically when data changes.</p></div>
+<h2>In This Chapter</h2>
+<ul class="w3-ul-disc">
+<li>Mustache Syntax <code class="w3-codespan">{{ }}</code> on Text</li>
+<li>Binding Component Attributes</li>
+</ul>
+<h2>Text &amp; Attribute Binding</h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-maml">&lt;view id="card-{{id}}" class="box"&gt;
+  &lt;text&gt;{{message}}&lt;/text&gt;
+&lt;/view&gt;</div>
+        </div>
+      
+<div class="w3-panel w3-note"><p><strong>NOTE:</strong> Always wrap expressions inside quotes when binding attributes: <code class="w3-codespan">hidden="{{isHidden}}"</code>.</p></div>
+
+        <div class="w3-example">
+          <h3>Example: Mustache Text &amp; Attribute Binding</h3>
+          <div class="w3-code notranslate htmlHigh">&lt;view id="user-{{id}}" class="card"&gt;
+  &lt;text class="name"&gt;{{name}}&lt;/text&gt;
+  &lt;text class="role"&gt;{{role}}&lt;/text&gt;
+&lt;/view&gt;</div>
+          <button class="w3-btn tryit-btn" onclick="openTryIt('macle-dsl-ch11-ex-11')">Try it Yourself &raquo;</button>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

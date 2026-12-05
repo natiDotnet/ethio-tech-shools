@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>73. ma.* File System — Macle Native DSL | EthioTech Schools</title>
+  <meta name="description" content="File System APIs (ma.getFileSystemManager(), ma.downloadFile, ma.uploadFile) let your app read, write, download, upload, and open documents locally." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ethiotech.schools/courses/macle-dsl/ch73.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="73. ma.* File System — Macle Native DSL | EthioTech Schools" />
+  <meta property="og:description" content="File System APIs (ma.getFileSystemManager(), ma.downloadFile, ma.uploadFile) let your app read, write, download, upload, and open documents locally." />
+  <meta property="og:url" content="https://ethiotech.schools/courses/macle-dsl/ch73.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="73. ma.* File System — Macle Native DSL | EthioTech Schools" />
+  <meta name="twitter:description" content="File System APIs (ma.getFileSystemManager(), ma.downloadFile, ma.uploadFile) let your app read, write, download, upload, and open documents locally." />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"73. ma.* File System","description":"File System APIs (ma.getFileSystemManager(), ma.downloadFile, ma.uploadFile) let your app read, write, download, upload, and open documents locally.","proficiencyLevel":"Beginner","isPartOf":{"@type":"Course","name":"Macle Native DSL","description":"Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.","provider":{"@type":"Organization","name":"EthioTech Schools"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EthioTech Schools","item":"https://ethiotech.schools/"},{"@type":"ListItem","position":2,"name":"Macle Native DSL","item":"https://ethiotech.schools/#macle-dsl/ch01"},{"@type":"ListItem","position":3,"name":"73. ma.* File System","item":"https://ethiotech.schools/courses/macle-dsl/ch73.html"}]}}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#macle-dsl/ch73" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">EthioTech Schools</span>
+        <span class="brand-sub">MACLE DSL</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#macle-dsl/ch73">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">MACLE DSL &bull; Module 14: Extended ma.* APIs</div>
+      <article><h1>Chapter 73: <code class="w3-codespan">ma.*</code> File System APIs</h1>
+<div class="w3-panel w3-intro"><p>File System APIs (<code class="w3-codespan">ma.getFileSystemManager()</code>, <code class="w3-codespan">ma.downloadFile</code>, <code class="w3-codespan">ma.uploadFile</code>) let your app read, write, download, upload, and open documents locally.</p></div>
+<h2>In This Chapter</h2>
+<ul class="w3-ul-disc">
+<li><code class="w3-codespan">ma.getFileSystemManager()</code></li>
+<li><code class="w3-codespan">ma.downloadFile</code> &amp; <code class="w3-codespan">ma.uploadFile</code></li>
+<li><code class="w3-codespan">ma.openDocument</code></li>
+</ul>
+<hr class="w3-hr" />
+<h2>Using <code class="w3-codespan">FileSystemManager</code></h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-javascript">const fs = ma.getFileSystemManager();
+const filePath = `${ma.env.USER_DATA_PATH}/notes.txt`;
+
+fs.writeFile({
+  filePath,
+  data: "Hello Macle File!",
+  encoding: "utf8",
+  success() {
+    fs.readFile({
+      filePath,
+      encoding: "utf8",
+      success(res) { console.log(res.data); }
+    });
+  }
+});</div>
+        </div>
+      
+<div class="w3-responsive"><table class="ws-table-all"><thead><tr><th>API</th><th>Purpose</th></tr></thead><tbody><tr><td><code class="w3-codespan">ma.downloadFile</code></td><td>Download a remote file over HTTPS to a temp path</td></tr><tr><td><code class="w3-codespan">ma.uploadFile</code></td><td>Upload a local file via <code class="w3-codespan">multipart/form-data</code></td></tr><tr><td><code class="w3-codespan">ma.openDocument</code></td><td>Open PDF/Office documents natively</td></tr><tr><td><code class="w3-codespan">FileSystemManager.mkdir</code> / <code class="w3-codespan">readdir</code> / <code class="w3-codespan">unlink</code></td><td>Create dirs, list files, delete files</td></tr></tbody></table></div></article>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Project Structure — Macle Native DSL | EthioTech Schools</title>
+  <meta name="description" content="Every Macle mini-program follows a strict folder layout: global config files sit at the root, and each page is a matching 4-file unit (.maml, .mass, .js, .json)." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ethiotech.schools/courses/macle-dsl/ch02.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="2. Project Structure — Macle Native DSL | EthioTech Schools" />
+  <meta property="og:description" content="Every Macle mini-program follows a strict folder layout: global config files sit at the root, and each page is a matching 4-file unit (.maml, .mass, .js, .json)." />
+  <meta property="og:url" content="https://ethiotech.schools/courses/macle-dsl/ch02.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="2. Project Structure — Macle Native DSL | EthioTech Schools" />
+  <meta name="twitter:description" content="Every Macle mini-program follows a strict folder layout: global config files sit at the root, and each page is a matching 4-file unit (.maml, .mass, .js, .json)." />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"2. Project Structure","description":"Every Macle mini-program follows a strict folder layout: global config files sit at the root, and each page is a matching 4-file unit (.maml, .mass, .js, .json).","proficiencyLevel":"Beginner","isPartOf":{"@type":"Course","name":"Macle Native DSL","description":"Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.","provider":{"@type":"Organization","name":"EthioTech Schools"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EthioTech Schools","item":"https://ethiotech.schools/"},{"@type":"ListItem","position":2,"name":"Macle Native DSL","item":"https://ethiotech.schools/#macle-dsl/ch01"},{"@type":"ListItem","position":3,"name":"2. Project Structure","item":"https://ethiotech.schools/courses/macle-dsl/ch02.html"}]}}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#macle-dsl/ch02" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">EthioTech Schools</span>
+        <span class="brand-sub">MACLE DSL</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#macle-dsl/ch02">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">MACLE DSL &bull; Module 1: Introduction &amp; Fundamentals</div>
+      <article><h1>Chapter 2: Project Structure</h1>
+<div class="w3-panel w3-intro"><p>Every Macle mini-program follows a strict folder layout: global config files sit at the root, and each page is a matching 4-file unit (.maml, .mass, .js, .json).</p></div>
+<h2>In This Chapter</h2>
+<ul class="w3-ul-disc">
+<li>Root Project Files</li>
+<li>The 4-File Page Unit (<code class="w3-codespan">.maml</code>, <code class="w3-codespan">.mass</code>, <code class="w3-codespan">.js</code>, <code class="w3-codespan">.json</code>)</li>
+</ul>
+<h2>Root Directory</h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-text">/
+├── project.config.json   # Project metadata &amp; AppID (required)
+├── app.json              # Global pages, window &amp; tabBar (required)
+├── app.js                # Global App() lifecycle (required)
+├── app.mass              # Global styles (optional)
+├── sitemap.json          # Indexing rules (required)
+└── pages/index/
+    ├── index.maml        # Page markup
+    ├── index.mass        # Page styles
+    ├── index.js          # Page logic
+    └── index.json        # Page config</div>
+        </div>
+      
+<div class="w3-panel w3-note"><p><strong>NOTE:</strong> All four files of a page (<code class="w3-codespan">.maml</code>, <code class="w3-codespan">.mass</code>, <code class="w3-codespan">.js</code>, <code class="w3-codespan">.json</code>) must share the exact same path and filename.</p></div>
+
+        <div class="w3-example">
+          <h3>Example: 4-File Page Unit</h3>
+          <div class="w3-code notranslate htmlHigh">&lt;view class="list"&gt;
+  &lt;view class="item"&gt;&lt;text class="badge"&gt;MAML&lt;/text&gt;&lt;text&gt;index.maml — Structure&lt;/text&gt;&lt;/view&gt;
+  &lt;view class="item"&gt;&lt;text class="badge"&gt;MASS&lt;/text&gt;&lt;text&gt;index.mass — Styles&lt;/text&gt;&lt;/view&gt;
+  &lt;view class="item"&gt;&lt;text class="badge"&gt;JS&lt;/text&gt;&lt;text&gt;index.js — Logic&lt;/text&gt;&lt;/view&gt;
+  &lt;view class="item"&gt;&lt;text class="badge"&gt;JSON&lt;/text&gt;&lt;text&gt;index.json — Config&lt;/text&gt;&lt;/view&gt;
+&lt;/view&gt;</div>
+          <button class="w3-btn tryit-btn" onclick="openTryIt('macle-dsl-ch02-ex-2')">Try it Yourself &raquo;</button>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

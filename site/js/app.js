@@ -232,6 +232,10 @@
     renderNavButtons(course, flat, idx, chapterId);
     renderSidebar(course, chapterId, flat, searchInput.value);
     document.title = `${chapter.title} — ${catalog.platformTitle || 'EthioTech Schools'}`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && chapter.summary) metaDesc.setAttribute('content', chapter.summary);
+    const canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (canonicalLink) canonicalLink.setAttribute('href', `https://ethiotech.schools/courses/${course.id}/${chapter.id}.html`);
     sidebarEl.classList.remove('open');
     sidebarBackdrop?.classList.remove('open');
     window.scrollTo(0, 0);

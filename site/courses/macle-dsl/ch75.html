@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>75. ma.* Location &amp; Map — Macle Native DSL | EthioTech Schools</title>
+  <meta name="description" content="Location APIs (ma.getLocation, ma.createMapContext) retrieve GPS coordinates and control interactive maps inside your mini-program." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ethiotech.schools/courses/macle-dsl/ch75.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="75. ma.* Location &amp; Map — Macle Native DSL | EthioTech Schools" />
+  <meta property="og:description" content="Location APIs (ma.getLocation, ma.createMapContext) retrieve GPS coordinates and control interactive maps inside your mini-program." />
+  <meta property="og:url" content="https://ethiotech.schools/courses/macle-dsl/ch75.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="75. ma.* Location &amp; Map — Macle Native DSL | EthioTech Schools" />
+  <meta name="twitter:description" content="Location APIs (ma.getLocation, ma.createMapContext) retrieve GPS coordinates and control interactive maps inside your mini-program." />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"75. ma.* Location & Map","description":"Location APIs (ma.getLocation, ma.createMapContext) retrieve GPS coordinates and control interactive maps inside your mini-program.","proficiencyLevel":"Beginner","isPartOf":{"@type":"Course","name":"Macle Native DSL","description":"Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.","provider":{"@type":"Organization","name":"EthioTech Schools"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EthioTech Schools","item":"https://ethiotech.schools/"},{"@type":"ListItem","position":2,"name":"Macle Native DSL","item":"https://ethiotech.schools/#macle-dsl/ch01"},{"@type":"ListItem","position":3,"name":"75. ma.* Location & Map","item":"https://ethiotech.schools/courses/macle-dsl/ch75.html"}]}}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#macle-dsl/ch75" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">EthioTech Schools</span>
+        <span class="brand-sub">MACLE DSL</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#macle-dsl/ch75">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">MACLE DSL &bull; Module 14: Extended ma.* APIs</div>
+      <article><h1>Chapter 75: <code class="w3-codespan">ma.*</code> Location &amp; Map APIs</h1>
+<div class="w3-panel w3-intro"><p>Location APIs (<code class="w3-codespan">ma.getLocation</code>, <code class="w3-codespan">ma.createMapContext</code>) retrieve GPS coordinates and control interactive maps inside your mini-program.</p></div>
+<h2>In This Chapter</h2>
+<ul class="w3-ul-disc">
+<li><code class="w3-codespan">ma.getLocation()</code> Coordinates &amp; Speed</li>
+<li><code class="w3-codespan">ma.createMapContext()</code></li>
+<li><code class="w3-codespan">locationPrePull</code> Pre-Fetching</li>
+</ul>
+<hr class="w3-hr" />
+<h2>Getting Current Location</h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-javascript">ma.getLocation({
+  type: "gcj02",
+  success(res) {
+    console.log("Lat:", res.latitude, "Lon:", res.longitude);
+  }
+});</div>
+        </div>
+      
+<div class="w3-panel w3-note"><p><strong>NOTE:</strong> <code class="w3-codespan">ma.getLocation</code> requires <code class="w3-codespan">scope.location</code> user authorization. Avoid calling it in a tight loop to conserve battery.</p></div></article>
+    </main>
+  </div>
+</body>
+</html>

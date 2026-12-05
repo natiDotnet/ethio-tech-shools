@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>77. ma.* Auth &amp; Payment — Macle Native DSL | EthioTech Schools</title>
+  <meta name="description" content="Auth &amp; Payment APIs (ma.getAuthCode, ma.getOpenUserInfo, ma.tradePay) connect your mini-program to Super App user login and checkout." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ethiotech.schools/courses/macle-dsl/ch77.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="77. ma.* Auth &amp; Payment — Macle Native DSL | EthioTech Schools" />
+  <meta property="og:description" content="Auth &amp; Payment APIs (ma.getAuthCode, ma.getOpenUserInfo, ma.tradePay) connect your mini-program to Super App user login and checkout." />
+  <meta property="og:url" content="https://ethiotech.schools/courses/macle-dsl/ch77.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="77. ma.* Auth &amp; Payment — Macle Native DSL | EthioTech Schools" />
+  <meta name="twitter:description" content="Auth &amp; Payment APIs (ma.getAuthCode, ma.getOpenUserInfo, ma.tradePay) connect your mini-program to Super App user login and checkout." />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"77. ma.* Auth & Payment","description":"Auth & Payment APIs (ma.getAuthCode, ma.getOpenUserInfo, ma.tradePay) connect your mini-program to Super App user login and checkout.","proficiencyLevel":"Beginner","isPartOf":{"@type":"Course","name":"Macle Native DSL","description":"Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.","provider":{"@type":"Organization","name":"EthioTech Schools"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EthioTech Schools","item":"https://ethiotech.schools/"},{"@type":"ListItem","position":2,"name":"Macle Native DSL","item":"https://ethiotech.schools/#macle-dsl/ch01"},{"@type":"ListItem","position":3,"name":"77. ma.* Auth & Payment","item":"https://ethiotech.schools/courses/macle-dsl/ch77.html"}]}}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#macle-dsl/ch77" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">EthioTech Schools</span>
+        <span class="brand-sub">MACLE DSL</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#macle-dsl/ch77">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">MACLE DSL &bull; Module 14: Extended ma.* APIs</div>
+      <article><h1>Chapter 77: <code class="w3-codespan">ma.*</code> Auth, User &amp; Payment APIs</h1>
+<div class="w3-panel w3-intro"><p>Auth &amp; Payment APIs (<code class="w3-codespan">ma.getAuthCode</code>, <code class="w3-codespan">ma.getOpenUserInfo</code>, <code class="w3-codespan">ma.tradePay</code>) connect your mini-program to Super App user login and checkout.</p></div>
+<h2>In This Chapter</h2>
+<ul class="w3-ul-disc">
+<li><code class="w3-codespan">ma.getAuthCode</code> &amp; <code class="w3-codespan">ma.getOpenUserInfo</code></li>
+<li><code class="w3-codespan">ma.authorize</code>, <code class="w3-codespan">ma.getSetting</code>, <code class="w3-codespan">ma.cancelAuthorize</code></li>
+<li><code class="w3-codespan">ma.tradePay</code> Super App Payments</li>
+</ul>
+<hr class="w3-hr" />
+<h2>Password-Free Login (<code class="w3-codespan">ma.getAuthCode</code>)</h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-javascript">ma.getAuthCode({
+  scopes: ["auth_user"],
+  success(res) {
+    // Send res.authCode to your backend server to verify login
+    console.log("Auth code:", res.authCode);
+  }
+});</div>
+        </div>
+      
+<h2>Super App Payment (<code class="w3-codespan">ma.tradePay</code>)</h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-javascript">ma.tradePay({
+  orderStr: "...", // Signed order string from your backend
+  success(res) {
+    console.log("Payment result:", res);
+  }
+});</div>
+        </div>
+      
+<div class="w3-panel w3-note"><p><strong>NOTE:</strong> Always generate and sign payment order strings on your <strong>backend server</strong>, never inside the mini-program frontend.</p></div></article>
+    </main>
+  </div>
+</body>
+</html>

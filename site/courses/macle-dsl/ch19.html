@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>19. &lt;scroll-view&gt; Vertical — Macle Native DSL | EthioTech Schools</title>
+  <meta name="description" content="Vertical &lt;scroll-view&gt; creates an independently scrollable column inside your page. It requires a fixed height in MASS to know when to scroll." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ethiotech.schools/courses/macle-dsl/ch19.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="19. &lt;scroll-view&gt; Vertical — Macle Native DSL | EthioTech Schools" />
+  <meta property="og:description" content="Vertical &lt;scroll-view&gt; creates an independently scrollable column inside your page. It requires a fixed height in MASS to know when to scroll." />
+  <meta property="og:url" content="https://ethiotech.schools/courses/macle-dsl/ch19.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="19. &lt;scroll-view&gt; Vertical — Macle Native DSL | EthioTech Schools" />
+  <meta name="twitter:description" content="Vertical &lt;scroll-view&gt; creates an independently scrollable column inside your page. It requires a fixed height in MASS to know when to scroll." />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"19. <scroll-view> Vertical","description":"Vertical <scroll-view> creates an independently scrollable column inside your page. It requires a fixed height in MASS to know when to scroll.","proficiencyLevel":"Beginner","isPartOf":{"@type":"Course","name":"Macle Native DSL","description":"Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.","provider":{"@type":"Organization","name":"EthioTech Schools"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EthioTech Schools","item":"https://ethiotech.schools/"},{"@type":"ListItem","position":2,"name":"Macle Native DSL","item":"https://ethiotech.schools/#macle-dsl/ch01"},{"@type":"ListItem","position":3,"name":"19. <scroll-view> Vertical","item":"https://ethiotech.schools/courses/macle-dsl/ch19.html"}]}}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#macle-dsl/ch19" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">EthioTech Schools</span>
+        <span class="brand-sub">MACLE DSL</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#macle-dsl/ch19">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">MACLE DSL &bull; Module 4: View Containers</div>
+      <article><h1>Chapter 19: <code class="w3-codespan">&lt;scroll-view&gt;</code> Vertical</h1>
+<div class="w3-panel w3-intro"><p>Vertical <code class="w3-codespan">&lt;scroll-view&gt;</code> creates an independently scrollable column inside your page. It requires a fixed <code class="w3-codespan">height</code> in MASS to know when to scroll.</p></div>
+<h2>In This Chapter</h2>
+<ul class="w3-ul-disc">
+<li>Vertical Scrolling (<code class="w3-codespan">scroll-y</code>)</li>
+<li>Fixed Height Requirement &amp; <code class="w3-codespan">scroll-top</code></li>
+</ul>
+<h2>Vertical <code class="w3-codespan">&lt;scroll-view&gt;</code></h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-maml">&lt;scroll-view scroll-y="true" style="height: 150px;" bindscrolltolower="loadMore"&gt;
+  &lt;view class="row" ma:for="{{rows}}" ma:key="*this"&gt;{{item}}&lt;/view&gt;
+&lt;/scroll-view&gt;</div>
+        </div>
+      
+<div class="w3-panel w3-note"><p><strong>NOTE:</strong> Vertical <code class="w3-codespan">&lt;scroll-view&gt;</code> requires an explicit fixed <code class="w3-codespan">height</code> in MASS.</p></div>
+
+        <div class="w3-example">
+          <h3>Example: Vertical Scroll-View</h3>
+          <div class="w3-code notranslate htmlHigh">&lt;scroll-view scroll-y="true" class="v-scroll"&gt;
+  &lt;view ma:for="{{rows}}" ma:key="*this" class="row"&gt;{{item}}&lt;/view&gt;
+&lt;/scroll-view&gt;</div>
+          <button class="w3-btn tryit-btn" onclick="openTryIt('macle-dsl-ch19-ex-19')">Try it Yourself &raquo;</button>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

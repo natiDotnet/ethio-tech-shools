@@ -1,0 +1,2388 @@
+# EthioTech Schools — Complete Knowledge Base
+
+
+# Course: Macle Native DSL
+Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch01.html
+
+# Chapter 1: Macle Introduction
+
+> Macle is a mini-program framework that lets you build fast, lightweight mobile apps that run inside a host Super App (like Telebirr) using MAML, MASS, and JavaScript.
+
+## In This Chapter
+* Overview of Macle Mini-Programs
+* Dual-Thread Model (Rendering Layer vs. Logic Layer)
+* Telebirr Super App Context
+
+## What is Macle?
+Macle is a Mini-Program platform for building lightweight mobile applications that run inside host Super Apps (such as **Telebirr**) without separate app-store downloads.
+
+| Web Concept | Macle Equivalent | Extension |
+| :--- | :--- | :--- |
+| HTML | MAML | `.maml` |
+| CSS | MASS | `.mass` |
+| JS | Page/App JS + SJS | `.js`, `.sjs` |
+| Config | JSON | `.json` |
+
+## Dual-Thread Model
+1. **Rendering Layer**: Displays MAML + MASS and executes SJS.
+2. **Logic Layer**: Runs JavaScript (`App()`, `Page()`, `ma.*` APIs).
+
+:::note
+**NOTE:** The Logic Layer has no browser DOM (`document`). Always update the UI with `this.setData()`.
+:::
+
+:::tryit
+title: Hello Macle
+maml: |
+  <view class="card">
+    <text class="title">Welcome to Macle!</text>
+    <text class="sub">Dual-thread mini-program architecture.</text>
+  </view>
+mass: |
+  .card { padding: 18px; background: #fff; border-left: 5px solid #04AA6D; border-radius: 6px; }
+  .title { display: block; font-size: 18px; font-weight: bold; color: #04AA6D; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #555; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch02.html
+
+# Chapter 2: Project Structure
+
+> Every Macle mini-program follows a strict folder layout: global config files sit at the root, and each page is a matching 4-file unit (.maml, .mass, .js, .json).
+
+## In This Chapter
+* Root Project Files
+* The 4-File Page Unit (`.maml`, `.mass`, `.js`, `.json`)
+
+## Root Directory
+```text
+/
+├── project.config.json   # Project metadata & AppID (required)
+├── app.json              # Global pages, window & tabBar (required)
+├── app.js                # Global App() lifecycle (required)
+├── app.mass              # Global styles (optional)
+├── sitemap.json          # Indexing rules (required)
+└── pages/index/
+    ├── index.maml        # Page markup
+    ├── index.mass        # Page styles
+    ├── index.js          # Page logic
+    └── index.json        # Page config
+```
+
+:::note
+**NOTE:** All four files of a page (`.maml`, `.mass`, `.js`, `.json`) must share the exact same path and filename.
+:::
+
+:::tryit
+title: 4-File Page Unit
+maml: |
+  <view class="list">
+    <view class="item"><text class="badge">MAML</text><text>index.maml — Structure</text></view>
+    <view class="item"><text class="badge">MASS</text><text>index.mass — Styles</text></view>
+    <view class="item"><text class="badge">JS</text><text>index.js — Logic</text></view>
+    <view class="item"><text class="badge">JSON</text><text>index.json — Config</text></view>
+  </view>
+mass: |
+  .list { padding: 12px; }
+  .item { display: flex; align-items: center; padding: 10px; margin-bottom: 8px; background: #fff; border-radius: 6px; border: 1px solid #ddd; font-size: 14px; }
+  .badge { background: #04AA6D; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; margin-right: 10px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch03.html
+
+# Chapter 3: `app.json` Pages
+
+> The `pages` array in `app.json` registers every screen in your mini-program; the first path in the list automatically becomes your app’s home page.
+
+## In This Chapter
+* Page Registration
+* Route Ordering & Home Page
+
+## Registering Pages
+Every page in your mini-program must be listed in the `pages` array of `app.json`. The **first** entry is the default launch page.
+
+```json
+{
+  "pages": [
+    "pages/index/index",
+    "pages/logs/logs",
+    "pages/profile/profile"
+  ]
+}
+```
+
+:::tip
+**TIP:** Omit the file extension (`.maml`) in `pages` — Macle automatically loads `.maml`, `.mass`, `.js`, and `.json`.
+:::
+
+:::tryit
+title: Registered Routes Preview
+maml: |
+  <view class="box">
+    <text class="h">Registered Pages (app.json)</text>
+    <view ma:for="{{pages}}" ma:key="*this" class="route">
+      <text>{{index === 0 ? "🏠 " : "📄 "}}{{item}}</text>
+    </view>
+  </view>
+mass: |
+  .box { padding: 14px; background: #fff; border-radius: 8px; }
+  .h { display: block; font-weight: bold; margin-bottom: 10px; color: #04AA6D; }
+  .route { padding: 8px; border-bottom: 1px solid #eee; font-size: 13px; font-family: monospace; }
+data: |
+  { "pages": ["pages/index/index", "pages/logs/logs", "pages/profile/profile"] }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch04.html
+
+# Chapter 4: `app.json` Window
+
+> The `window` object in `app.json` controls the default top navigation bar color, title text, and background appearance across all pages.
+
+## In This Chapter
+* Navigation Bar Colors & Title
+* Text Style & Background Colors
+
+## Window Configuration
+```json
+{
+  "window": {
+    "navigationBarBackgroundColor": "#04AA6D",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "Macle Store",
+    "backgroundColor": "#f5f5f5",
+    "backgroundTextStyle": "dark"
+  }
+}
+```
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `navigationBarBackgroundColor` | HexColor | Top bar background color |
+| `navigationBarTextStyle` | String | `black` or `white` |
+| `navigationBarTitleText` | String | Top bar title text |
+| `backgroundColor` | HexColor | Window pull-down background |
+
+:::tryit
+title: Window Navigation Bar Preview
+maml: |
+  <view class="nav">
+    <text class="nav-text">Macle Store</text>
+  </view>
+  <view class="content"><text>Page content area</text></view>
+mass: |
+  .nav { background: #04AA6D; color: #fff; padding: 14px; text-align: center; }
+  .nav-text { font-weight: bold; font-size: 16px; }
+  .content { padding: 24px; text-align: center; color: #555; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch05.html
+
+# Chapter 5: `app.json` TabBar
+
+> The `tabBar` section in `app.json` creates a persistent bottom navigation bar with 2 to 5 tabs, custom icons, and active highlight colors.
+
+## In This Chapter
+* Bottom Tabs & Icons
+* Active Colors & `list` Setup
+
+## Configuring `tabBar`
+Add a bottom navigation bar in `app.json` with 2 to 5 items:
+
+```json
+{
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#04AA6D",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "Home", "iconPath": "images/home.png", "selectedIconPath": "images/home-on.png" },
+      { "pagePath": "pages/profile/profile", "text": "Profile", "iconPath": "images/user.png", "selectedIconPath": "images/user-on.png" }
+    ]
+  }
+}
+```
+
+:::note
+**NOTE:** Every `pagePath` inside `tabBar.list` must also be registered in `app.json`'s `pages` array.
+:::
+
+:::tryit
+title: Bottom TabBar Layout
+maml: |
+  <view class="page-area"><text>Active Tab: Home</text></view>
+  <view class="tabbar">
+    <view class="tab active"><text>Home</text></view>
+    <view class="tab"><text>Orders</text></view>
+    <view class="tab"><text>Profile</text></view>
+  </view>
+mass: |
+  .page-area { padding: 40px 16px; text-align: center; background: #fff; border-radius: 8px; margin-bottom: 16px; }
+  .tabbar { display: flex; background: #fff; border-top: 1px solid #ddd; padding: 10px 0; border-radius: 8px; }
+  .tab { flex: 1; text-align: center; font-size: 13px; color: #666; }
+  .tab.active { color: #04AA6D; font-weight: bold; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch06.html
+
+# Chapter 6: `app.js` App Lifecycle
+
+> `app.js` is the entry point of your mini-program. It registers global lifecycle hooks (`onLaunch`, `onShow`, `onHide`, `onError`) that run for the entire app.
+
+## In This Chapter
+* `App()` Registration
+* `onLaunch`, `onShow`, `onHide`, `onError`
+
+## `app.js` Lifecycle Hooks
+```javascript
+App({
+  onLaunch(options) {
+    console.log("App launched", options.scene);
+  },
+  onShow(options) {
+    console.log("App in foreground");
+  },
+  onHide() {
+    console.log("App in background");
+  },
+  onError(msg) {
+    console.error("Global error:", msg);
+  }
+});
+```
+
+| Hook | When It Fires |
+| :--- | :--- |
+| `onLaunch` | Once when the mini-program initializes |
+| `onShow` | On startup or when returning from background |
+| `onHide` | When the user switches away or locks screen |
+| `onError` | When an uncaught script error occurs |
+
+:::tryit
+title: App Lifecycle Log
+maml: |
+  <view class="card">
+    <text class="h">App() Lifecycle Order</text>
+    <text class="step">1. onLaunch() — Cold start</text>
+    <text class="step">2. onShow() — Visible</text>
+    <text class="step">3. onHide() — Backgrounded</text>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .h { display: block; font-weight: bold; color: #04AA6D; margin-bottom: 10px; }
+  .step { display: block; padding: 6px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch07.html
+
+# Chapter 7: Global Data
+
+> `globalData` in `app.js` lets you store shared state (like user info or theme settings) and read or update it from any page using `getApp()`.
+
+## In This Chapter
+* Defining `globalData` in `app.js`
+* Accessing `getApp()` Across Pages
+
+## Sharing State with `globalData`
+```javascript
+// app.js
+App({
+  globalData: { userInfo: null, theme: "green" }
+});
+
+// pages/index/index.js
+const app = getApp();
+Page({
+  onLoad() {
+    console.log(app.globalData.theme); // "green"
+  }
+});
+```
+
+:::tip
+**TIP:** Call `getApp()` inside page lifecycle hooks or methods rather than at the top of `app.js` itself.
+:::
+
+:::tryit
+title: Global Data Display
+maml: |
+  <view class="card">
+    <text class="h">App Global Data</text>
+    <text class="row">App Name: {{appName}}</text>
+    <text class="row">Theme: {{theme}}</text>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .h { display: block; font-weight: bold; margin-bottom: 8px; color: #04AA6D; }
+  .row { display: block; font-size: 14px; margin-bottom: 4px; }
+data: |
+  { "appName": "Telebirr MiniApp", "theme": "green" }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch08.html
+
+# Chapter 8: `page.json` Configuration
+
+> A page’s `.json` file overrides the global `window` settings from `app.json` for that single page—such as changing the title bar color or enabling pull-down refresh.
+
+## In This Chapter
+* Page-Level Navigation Overrides
+* Pull-Down Refresh & Custom Components
+
+## `page.json` Example
+Each page can override `app.json`'s `window` properties in its own `.json` file:
+
+```json
+{
+  "navigationBarTitleText": "Order Details",
+  "navigationBarBackgroundColor": "#282A35",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "usingComponents": {}
+}
+```
+
+:::tryit
+title: Page Navigation Override
+maml: |
+  <view class="dark-nav"><text>Order Details (page.json override)</text></view>
+  <view class="body"><text>Inherits app.json, overrides title &amp; color.</text></view>
+mass: |
+  .dark-nav { background: #282A35; color: #fff; padding: 14px; text-align: center; font-weight: bold; }
+  .body { padding: 20px; background: #fff; text-align: center; font-size: 14px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch09.html
+
+# Chapter 9: `Page()` Lifecycle Hooks
+
+> Every page `.js` file uses `Page()` to register lifecycle hooks (`onLoad`, `onShow`, `onReady`, `onHide`, `onUnload`) that run as the user opens, views, or leaves the page.
+
+## In This Chapter
+* `onLoad`, `onShow`, `onReady`, `onHide`, `onUnload`
+
+## Lifecycle Execution Order
+```javascript
+Page({
+  data: { status: "ready" },
+  onLoad(options) { /* 1. Page created; read query options */ },
+  onShow()        { /* 2. Page visible */ },
+  onReady()       { /* 3. Initial render complete */ },
+  onHide()        { /* 4. Navigated away or backgrounded */ },
+  onUnload()      { /* 5. Page closed/destroyed */ }
+});
+```
+
+:::tryit
+title: Page Lifecycle Summary
+maml: |
+  <view class="card">
+    <text class="h">Page() Hooks</text>
+    <text class="row">onLoad(options) &rarr; Runs once</text>
+    <text class="row">onShow() &rarr; Every time visible</text>
+    <text class="row">onReady() &rarr; First render done</text>
+    <text class="row">onHide() / onUnload() &rarr; Leave / Close</text>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .h { display: block; font-weight: bold; color: #04AA6D; margin-bottom: 8px; }
+  .row { display: block; padding: 6px 0; border-bottom: 1px solid #eee; font-size: 13px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch10.html
+
+# Chapter 10: Page Pull-Down Refresh
+
+> Macle provides built-in page hooks for `onPullDownRefresh()` (swipe down to reload) and `onReachBottom()` (infinite scroll when reaching the bottom).
+
+## In This Chapter
+* `onPullDownRefresh`
+* `onReachBottom` Infinite Scroll
+
+## Enabling Pull-Down Refresh
+1. Set `"enablePullDownRefresh": true` in `page.json`.
+2. Handle `onPullDownRefresh()` in `page.js` and stop the spinner with `ma.stopPullDownRefresh()`:
+
+```javascript
+Page({
+  onPullDownRefresh() {
+    this.fetchLatestData(() => ma.stopPullDownRefresh());
+  },
+  onReachBottom() {
+    this.loadMoreItems();
+  }
+});
+```
+
+:::tryit
+title: Refresh & Load More Pattern
+maml: |
+  <view class="card">
+    <text class="h">Feed (Pull-Down &amp; Reach-Bottom)</text>
+    <view ma:for="{{items}}" ma:key="*this" class="item">{{item}}</view>
+    <text class="foot">Scroll to bottom triggers onReachBottom()</text>
+  </view>
+mass: |
+  .card { padding: 14px; background: #fff; border-radius: 8px; }
+  .h { display: block; font-weight: bold; margin-bottom: 10px; color: #04AA6D; }
+  .item { padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+  .foot { display: block; text-align: center; font-size: 12px; color: #888; margin-top: 10px; }
+data: |
+  { "items": ["Post #1", "Post #2", "Post #3"] }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch11.html
+
+# Chapter 11: MAML Data Binding
+
+> Data binding connects your JavaScript `Page.data` to your `.maml` template using double curly braces `{{ }}` so the UI updates automatically when data changes.
+
+## In This Chapter
+* Mustache Syntax `{{ }}` on Text
+* Binding Component Attributes
+
+## Text & Attribute Binding
+```maml
+<view id="card-{{id}}" class="box">
+  <text>{{message}}</text>
+</view>
+```
+
+:::note
+**NOTE:** Always wrap expressions inside quotes when binding attributes: `hidden="{{isHidden}}"`.
+:::
+
+:::tryit
+title: Mustache Text & Attribute Binding
+maml: |
+  <view id="user-{{id}}" class="card">
+    <text class="name">{{name}}</text>
+    <text class="role">{{role}}</text>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .name { display: block; font-size: 18px; font-weight: bold; color: #04AA6D; }
+  .role { font-size: 14px; color: #555; }
+data: |
+  { "id": 101, "name": "Dawit", "role": "Macle Developer" }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch12.html
+
+# Chapter 12: MAML Expressions
+
+> Inside `{{ }}` bindings, MAML supports simple JavaScript-like expressions—including math, string concatenation, and ternary (`? :`) conditions.
+
+## In This Chapter
+* Arithmetic Operations
+* String Concatenation & Ternary Logic
+
+## Expressions in `{{ }}`
+```maml
+<text>Subtotal: {{price * qty}}</text>
+<text>{{"Hello, " + user}}</text>
+<text>{{paid ? "Paid" : "Pending"}}</text>
+```
+
+:::tryit
+title: Expressions in MAML
+maml: |
+  <view class="card">
+    <text class="row">Price: ${{price}} &times; {{qty}} = ${{price * qty}}</text>
+    <text class="badge">{{paid ? "PAID" : "UNPAID"}}</text>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .row { display: block; font-size: 15px; margin-bottom: 8px; }
+  .badge { display: inline-block; padding: 4px 10px; background: #04AA6D; color: #fff; border-radius: 4px; font-size: 12px; }
+data: |
+  { "price": 12, "qty": 3, "paid": true }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch13.html
+
+# Chapter 13: MAML `ma:if` Conditionals
+
+> Conditional rendering (`ma:if`, `ma:elif`, `ma:else`) lets you show or remove sections of MAML markup based on your page data.
+
+## In This Chapter
+* `ma:if`, `ma:elif`, `ma:else`
+* `ma:if` vs. `hidden`
+
+## Conditional Branches
+```maml
+<view ma:if="{{score >= 90}}">Grade: A</view>
+<view ma:elif="{{score >= 60}}">Grade: Pass</view>
+<view ma:else>Grade: Try Again</view>
+```
+
+:::note
+**NOTE:** `ma:if` is lazy and destroys/recreates nodes; `hidden` keeps nodes rendered and toggles visibility.
+:::
+
+:::tryit
+title: ma:if / ma:elif / ma:else
+maml: |
+  <view class="card">
+    <text class="title">Score: {{score}}</text>
+    <view ma:if="{{score >= 90}}" class="ok">Excellent (A)</view>
+    <view ma:elif="{{score >= 60}}" class="pass">Passed</view>
+    <view ma:else class="fail">Needs Review</view>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .title { display: block; font-weight: bold; margin-bottom: 8px; }
+  .ok { color: #04AA6D; font-weight: bold; }
+  .pass { color: #2196F3; font-weight: bold; }
+  .fail { color: #e64340; font-weight: bold; }
+data: |
+  { "score": 92 }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch14.html
+
+# Chapter 14: MAML `<block>` Tag
+
+> `<block>` is a non-rendering logical wrapper tag. Use it to group multiple sibling components under a single `ma:if` or `ma:for` without adding extra `<view>` nodes.
+
+## In This Chapter
+* Logical Wrapper Without DOM Nodes
+
+## Using `<block>`
+`<block>` is not a visual component — it never renders an element in the page tree. It exists purely to group multiple tags under `ma:if` or `ma:for`:
+
+```maml
+<block ma:if="{{showDetails}}">
+  <view>Line 1</view>
+  <view>Line 2</view>
+</block>
+```
+
+:::tryit
+title: Grouping with <block>
+maml: |
+  <view class="card">
+    <block ma:if="{{visible}}">
+      <text class="h">Grouped Header</text>
+      <text class="p">Grouped Paragraph (no extra wrapper view)</text>
+    </block>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .h { display: block; font-weight: bold; color: #04AA6D; margin-bottom: 4px; }
+  .p { font-size: 14px; color: #444; }
+data: |
+  { "visible": true }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch15.html
+
+# Chapter 15: MAML `ma:for` Loops
+
+> `ma:for` repeats a component for every item in an array, giving you `item` (current element) and `index` (current position) inside the loop.
+
+## In This Chapter
+* Iterating Arrays
+* Default `item` and `index` vs. Custom Names
+
+## Looping with `ma:for`
+```maml
+<view ma:for="{{fruits}}" ma:for-index="idx" ma:for-item="fruit" ma:key="*this">
+  {{idx + 1}}. {{fruit}}
+</view>
+```
+
+:::tryit
+title: Iterating an Array with ma:for
+maml: |
+  <view class="list">
+    <view ma:for="{{fruits}}" ma:key="*this" class="row">
+      <text>{{index + 1}}. {{item}}</text>
+    </view>
+  </view>
+mass: |
+  .list { padding: 12px; background: #fff; border-radius: 8px; }
+  .row { padding: 8px; border-bottom: 1px solid #eee; font-size: 14px; }
+data: |
+  { "fruits": ["Mango", "Avocado", "Papaya"] }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch16.html
+
+# Chapter 16: MAML `ma:key`
+
+> `ma:key` gives each item in a `ma:for` list a unique identifier so Macle can re-order or update list items efficiently without losing input or toggle state.
+
+## In This Chapter
+* Why `ma:key` Matters
+* Property Name vs. `*this`
+
+## Preserving Component State
+When items are added, removed, or re-ordered in a list, `ma:key` tells Macle how to track each item's identity:
+
+1. **Property string**: `ma:key="id"` (when items are objects with a unique `id`).
+2. **`*this`**: `ma:key="*this"` (when items are unique strings or numbers).
+
+:::tryit
+title: Keyed List Items
+maml: |
+  <view class="box">
+    <view ma:for="{{users}}" ma:key="id" class="row">
+      <text>#{{item.id}} — {{item.name}}</text>
+    </view>
+  </view>
+mass: |
+  .box { padding: 12px; background: #fff; border-radius: 8px; }
+  .row { padding: 8px; border-bottom: 1px solid #eee; font-size: 14px; }
+data: |
+  { "users": [{"id": 10, "name": "Sara"}, {"id": 20, "name": "Abel"}] }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch17.html
+
+# Chapter 17: MAML Templates
+
+> MAML `<template>` blocks let you define reusable UI snippets and import them across pages using `<import>` or `<include>`.
+
+## In This Chapter
+* `<template>` Definition & Usage
+* `<import>` vs. `<include>`
+
+## Defining & Calling Templates
+```maml
+<template name="badge">
+  <view class="badge">{{label}}</view>
+</template>
+<template is="badge" data="{{label: 'New'}}" />
+```
+
+* **`<import src="a.maml" />`**: Imports only `<template>` blocks.
+* **`<include src="header.maml" />`**: Copies all non-`<template>` markup inline.
+
+:::tryit
+title: Reusable Badge Pattern
+maml: |
+  <view class="wrap">
+    <text class="badge">{{label}}</text>
+  </view>
+mass: |
+  .wrap { padding: 20px; background: #fff; border-radius: 8px; text-align: center; }
+  .badge { background: #04AA6D; color: #fff; padding: 6px 14px; border-radius: 16px; font-weight: bold; }
+data: |
+  { "label": "Featured Template" }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch18.html
+
+# Chapter 18: `<view>` Container
+
+> `<view>` is the fundamental block container in Macle (just like `<div>` in HTML). You use it to group elements, build cards, and create Flexbox layouts.
+
+## In This Chapter
+* Core Box Layout
+* Flexbox Wrapper
+
+## The `<view>` Component
+`<view>` is Macle's equivalent of HTML's `<div>`. Use it to structure cards, rows, columns, and modals.
+
+:::tryit
+title: <view> Card Layout
+maml: |
+  <view class="card">
+    <view class="header"><text>Header View</text></view>
+    <view class="body"><text>Body View</text></view>
+  </view>
+mass: |
+  .card { background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid #ddd; }
+  .header { background: #04AA6D; color: #fff; padding: 10px 14px; font-weight: bold; }
+  .body { padding: 14px; font-size: 14px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch19.html
+
+# Chapter 19: `<scroll-view>` Vertical
+
+> Vertical `<scroll-view>` creates an independently scrollable column inside your page. It requires a fixed `height` in MASS to know when to scroll.
+
+## In This Chapter
+* Vertical Scrolling (`scroll-y`)
+* Fixed Height Requirement & `scroll-top`
+
+## Vertical `<scroll-view>`
+```maml
+<scroll-view scroll-y="true" style="height: 150px;" bindscrolltolower="loadMore">
+  <view class="row" ma:for="{{rows}}" ma:key="*this">{{item}}</view>
+</scroll-view>
+```
+
+:::note
+**NOTE:** Vertical `<scroll-view>` requires an explicit fixed `height` in MASS.
+:::
+
+:::tryit
+title: Vertical Scroll-View
+maml: |
+  <scroll-view scroll-y="true" class="v-scroll">
+    <view ma:for="{{rows}}" ma:key="*this" class="row">{{item}}</view>
+  </scroll-view>
+mass: |
+  .v-scroll { height: 140px; overflow-y: auto; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 6px; }
+  .row { padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+data: |
+  { "rows": ["Row 1", "Row 2", "Row 3", "Row 4", "Row 5", "Row 6"] }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch20.html
+
+# Chapter 20: `<scroll-view>` Horizontal
+
+> Horizontal `<scroll-view>` (`scroll-x="true"`) lets users swipe left and right through category chips, product cards, or image strips.
+
+## In This Chapter
+* Horizontal Scrolling (`scroll-x`)
+* `enable-flex` & `white-space: nowrap`
+
+## Horizontal `<scroll-view>`
+Set `scroll-x="true"` and `enable-flex="true"` (or `white-space: nowrap`) to create horizontal category strips:
+
+:::tryit
+title: Horizontal Scroll-View
+maml: |
+  <scroll-view scroll-x="true" class="h-scroll">
+    <view class="chip">All</view>
+    <view class="chip">Food</view>
+    <view class="chip">Travel</view>
+    <view class="chip">Bills</view>
+    <view class="chip">Top-Up</view>
+    <view class="chip">Movies</view>
+  </scroll-view>
+mass: |
+  .h-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 10px; background: #fff; border-radius: 8px; }
+  .chip { flex-shrink: 0; padding: 6px 14px; background: #D9EEE1; color: #04AA6D; border-radius: 16px; font-size: 13px; font-weight: bold; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch21.html
+
+# Chapter 21: `<swiper>` Carousels
+
+> `<swiper>` is a built-in touch carousel container for hero banners and onboarding slides, with support for autoplay, indicator dots, and looping.
+
+## In This Chapter
+* Banners & Autoplay
+* `indicator-dots` & `interval`
+
+## `<swiper>` Attributes
+| Attribute | Default | Description |
+| :--- | :--- | :--- |
+| `indicator-dots` | `false` | Show pagination dots |
+| `autoplay` | `false` | Auto-advance slides |
+| `interval` | `5000` | Delay between slides (ms) |
+| `circular` | `false` | Loop seamlessly |
+
+:::tryit
+title: Swiper Banner Preview
+maml: |
+  <swiper indicator-dots="true" autoplay="true" class="banner-box">
+    <swiper-item class="slide s1"><text>Promo Banner 1</text></swiper-item>
+  </swiper>
+mass: |
+  .banner-box { border-radius: 10px; overflow: hidden; }
+  .slide { padding: 36px 16px; text-align: center; color: #fff; font-weight: bold; font-size: 18px; }
+  .s1 { background: linear-gradient(135deg, #04AA6D, #059862); }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch22.html
+
+# Chapter 22: `<swiper-item>`
+
+> `<swiper-item>` represents a single slide inside a `<swiper>` carousel. Its width and height automatically stretch to 100% of the parent `<swiper>`.
+
+## In This Chapter
+* Carousel Slides & Sizing Rules
+
+## Using `<swiper-item>`
+Only `<swiper-item>` components may be placed directly inside `<swiper>`. Their width and height are automatically set to `100%`.
+
+:::tryit
+title: Swiper Item Slide
+maml: |
+  <view class="slide"><text>Slide 1 (100% width &amp; height inside swiper)</text></view>
+mass: |
+  .slide { background: #2196F3; color: #fff; padding: 32px 16px; border-radius: 8px; text-align: center; font-weight: bold; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch23.html
+
+# Chapter 23: `<cover-view>` & `<cover-image>`
+
+> `<cover-view>` and `<cover-image>` allow you to float text, badges, and buttons on top of native components like `<video>` and `<map>`.
+
+## In This Chapter
+* Overlaying Native Components (`<video>`, `<map>`)
+
+## Native Overlays
+`<cover-view>` and `<cover-image>` render above native components like `<video>` and `<map>`. Only `<cover-view>`, `<cover-image>`, and `<button>` can be nested inside `<cover-view>`.
+
+:::tryit
+title: Overlay Badge Pattern
+maml: |
+  <view class="stage">
+    <text class="bg-label">Native Video / Map Area</text>
+    <view class="overlay"><text>LIVE</text></view>
+  </view>
+mass: |
+  .stage { position: relative; height: 140px; background: #282A35; color: #ccc; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .overlay { position: absolute; top: 10px; left: 10px; background: #e64340; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch24.html
+
+# Chapter 24: `<text>` Element
+
+> `<text>` displays inline text in MAML. Unlike plain text inside `<view>`, `<text>` supports long-press selection, preserved spaces, and HTML entity decoding.
+
+## In This Chapter
+* Inline Text, `selectable`, `space`, and `decode`
+
+## `<text>` Attributes
+| Attribute | Default | Description |
+| :--- | :--- | :--- |
+| `selectable` | `false` | Allow user to select/copy text |
+| `space` | — | Preserve spaces (`ensp`, `emsp`, `nbsp`) |
+| `decode` | `false` | Decode HTML entities (`&lt;`, `&amp;`, etc.) |
+
+:::tryit
+title: Selectable Text
+maml: |
+  <view class="card">
+    <text selectable="true">Long-press to copy: MACLE-2026</text>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; font-size: 15px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch25.html
+
+# Chapter 25: `<icon>` Element
+
+> `<icon>` renders crisp built-in system status icons (such as `success`, `info`, `warn`, `waiting`, and `search`) without needing external image files.
+
+## In This Chapter
+* Built-in Icon `type`, `size`, and `color`
+
+## Supported Icon Types
+`success`, `success_no_circle`, `info`, `warn`, `waiting`, `cancel`, `download`, `search`, `clear`.
+
+:::tryit
+title: System Icons
+maml: |
+  <view class="row">
+    <icon type="success" size="28" />
+    <icon type="info" size="28" />
+    <icon type="warn" size="28" />
+  </view>
+mass: |
+  .row { display: flex; gap: 16px; padding: 20px; background: #fff; border-radius: 8px; justify-content: center; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch26.html
+
+# Chapter 26: `<rich-text>` Element
+
+> `<rich-text>` renders formatted HTML strings or structured node arrays (headings, bold text, links, lists) safely inside a mini-program page.
+
+## In This Chapter
+* Rendering HTML Strings and Node Trees
+
+## Using `<rich-text>`
+Pass an HTML string or a JSON node array to `nodes`:
+
+```maml
+<rich-text nodes="<p>Hello <b>Macle</b>!</p>" />
+```
+
+:::tryit
+title: Rich Text Content
+maml: |
+  <view class="card">
+    <text class="bold">Bold Title</text>
+    <text> — rendered cleanly inside rich-text.</text>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; font-size: 14px; }
+  .bold { font-weight: bold; color: #04AA6D; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch27.html
+
+# Chapter 27: `<progress>` Bar
+
+> `<progress>` displays a horizontal progress bar for file uploads, downloads, or multi-step workflows, with customizable colors and percentage labels.
+
+## In This Chapter
+* `percent`, `show-info`, `stroke-width`, and `activeColor`
+
+## `<progress>` Example
+```maml
+<progress percent="65" show-info="true" stroke-width="6" activeColor="#04AA6D" />
+```
+
+:::tryit
+title: Progress Bar
+maml: |
+  <view class="card">
+    <text class="lbl">Download Progress</text>
+    <progress percent="75" show-info="true" />
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .lbl { display: block; font-size: 14px; margin-bottom: 8px; font-weight: bold; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch28.html
+
+# Chapter 28: `<button>` Element
+
+> `<button>` triggers user actions in Macle and comes with built-in visual styles (`primary`, `default`, `warn`), sizes, disabled states, and loading spinners.
+
+## In This Chapter
+* `type`, `size`, `plain`, `loading`, `disabled`
+
+## Button Variants
+```maml
+<button type="primary" size="default">Primary</button>
+<button type="default" size="mini">Mini</button>
+<button type="warn" loading="true">Deleting...</button>
+```
+
+:::tryit
+title: Macle Buttons
+maml: |
+  <view class="card">
+    <button class="btn-primary">Primary Button</button>
+    <button class="btn-warn">Warn Button</button>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; display: flex; flex-direction: column; gap: 10px; }
+  .btn-primary { background: #04AA6D; color: #fff; border: none; padding: 10px; border-radius: 6px; font-size: 15px; }
+  .btn-warn { background: #e64340; color: #fff; border: none; padding: 10px; border-radius: 6px; font-size: 15px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch29.html
+
+# Chapter 29: `<input>` Element
+
+> `<input>` captures single-line user input and automatically adapts the mobile keyboard for text, numbers, decimals, ID cards, or masked passwords.
+
+## In This Chapter
+* `type` (`text`, `number`, `digit`, `idcard`)
+* `password`, `placeholder`, `bindinput`
+
+## Input Example
+```maml
+<input type="number" placeholder="Enter phone number" maxlength="10" bindinput="onPhone" />
+```
+
+:::tryit
+title: Text & Number Inputs
+maml: |
+  <view class="card">
+    <text class="lbl">Username</text>
+    <input class="inp" placeholder="e.g. abebe" />
+    <text class="lbl">PIN</text>
+    <input class="inp" type="password" placeholder="Enter PIN" />
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .lbl { display: block; font-size: 13px; margin-bottom: 4px; color: #555; }
+  .inp { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; margin-bottom: 12px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch30.html
+
+# Chapter 30: `<textarea>` Element
+
+> `<textarea>` provides a multi-line text box for comments, addresses, or feedback, with support for `auto-height` and character limits (`maxlength`).
+
+## In This Chapter
+* Multi-line Input, `auto-height`, `maxlength`
+
+## `<textarea>` Example
+```maml
+<textarea placeholder="Write your comment..." auto-height="true" maxlength="200" />
+```
+
+:::tryit
+title: Multi-Line Textarea
+maml: |
+  <view class="card">
+    <text class="lbl">Delivery Notes</text>
+    <textarea class="ta" placeholder="Gate code or landmarks..."></textarea>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .lbl { display: block; font-size: 13px; margin-bottom: 6px; font-weight: bold; }
+  .ta { width: 100%; height: 80px; box-sizing: border-box; padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch31.html
+
+# Chapter 31: `<form>` Container
+
+> `<form>` wraps multiple input controls and collects all named field values together when the user taps a submit or reset button.
+
+## In This Chapter
+* Aggregating Values via `bindsubmit` & `bindreset`
+
+## Form Submission
+Give every input a `name` attribute inside `<form>`:
+
+```maml
+<form bindsubmit="onSubmit" bindreset="onReset">
+  <input name="email" placeholder="Email" />
+  <button form-type="submit" type="primary">Submit</button>
+</form>
+```
+
+:::tryit
+title: Form Container
+maml: |
+  <view class="card">
+    <input class="inp" placeholder="Your Email" />
+    <button class="btn" bindtap="showDemoToast">Submit Form</button>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .inp { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #ccc; border-radius: 6px; margin-bottom: 10px; }
+  .btn { width: 100%; background: #04AA6D; color: #fff; border: none; padding: 10px; border-radius: 6px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch32.html
+
+# Chapter 32: `<checkbox>` & `<checkbox-group>`
+
+> `<checkbox-group>` and `<checkbox>` let users select multiple options from a list and notify your page JS via `bindchange` with the selected values.
+
+## In This Chapter
+* Multi-Select Checkboxes & `bindchange`
+
+## Example
+```maml
+<checkbox-group bindchange="onCheck">
+  <label><checkbox value="maml" checked="true" /> MAML</label>
+  <label><checkbox value="mass" /> MASS</label>
+</checkbox-group>
+```
+
+:::tryit
+title: Checkbox Group
+maml: |
+  <view class="card">
+    <view class="opt"><switch checked="true" /><text>MAML</text></view>
+    <view class="opt"><switch /><text>MASS</text></view>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .opt { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 14px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch33.html
+
+# Chapter 33: `<radio>` & `<radio-group>`
+
+> `<radio-group>` and `<radio>` let users pick exactly one option from a mutually exclusive list.
+
+## In This Chapter
+* Single-Select Radio Buttons & `bindchange`
+
+## Example
+```maml
+<radio-group bindchange="onSelect">
+  <label><radio value="etb" checked="true" /> ETB</label>
+  <label><radio value="usd" /> USD</label>
+</radio-group>
+```
+
+:::tryit
+title: Radio Selection
+maml: |
+  <view class="card">
+    <text class="h">Select Currency</text>
+    <view class="opt"><text>&#9673; ETB (Ethiopian Birr)</text></view>
+    <view class="opt"><text>&#9675; USD (US Dollar)</text></view>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .h { display: block; font-weight: bold; margin-bottom: 8px; }
+  .opt { padding: 6px 0; font-size: 14px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch34.html
+
+# Chapter 34: `<switch>` Element
+
+> `<switch>` renders a native-feeling boolean on/off toggle (or checkbox style) for settings like notifications or dark mode.
+
+## In This Chapter
+* Boolean Toggles & `bindchange`
+
+## Example
+```maml
+<switch checked="{{enabled}}" color="#04AA6D" bindchange="onToggle" />
+```
+
+:::tryit
+title: Switch Toggle
+maml: |
+  <view class="row">
+    <text>Dark Theme</text>
+    <switch checked="true" />
+  </view>
+mass: |
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: #fff; border-radius: 8px; font-size: 15px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch35.html
+
+# Chapter 35: `<slider>` Element
+
+> `<slider>` lets users pick a numeric value by dragging a thumb along a track with configurable `min`, `max`, and `step` intervals.
+
+## In This Chapter
+* `min`, `max`, `step`, `show-value`
+
+## Example
+```maml
+<slider min="0" max="100" step="5" value="50" show-value="true" bindchange="onSlide" />
+```
+
+:::tryit
+title: Slider Progress
+maml: |
+  <view class="card">
+    <text class="lbl">Volume: 60%</text>
+    <progress percent="60" show-info="true" />
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .lbl { display: block; margin-bottom: 8px; font-weight: bold; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch36.html
+
+# Chapter 36: `<picker>` Selector
+
+> `<picker>` opens a native bottom-sheet wheel selector for choosing from custom lists, dates, times, or regions.
+
+## In This Chapter
+* Standard Selectors: `selector`, `date`, `time`, `region`
+
+## `<picker>` Example
+```maml
+<picker mode="selector" range="{{cities}}" value="{{idx}}" bindchange="onCityChange">
+  <view class="picker">Selected: {{cities[idx]}}</view>
+</picker>
+```
+
+:::tryit
+title: Picker Display
+maml: |
+  <view class="card">
+    <text class="lbl">Selected City:</text>
+    <text class="val">{{city}}</text>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; display: flex; justify-content: space-between; }
+  .lbl { color: #555; }
+  .val { font-weight: bold; color: #04AA6D; }
+data: |
+  { "city": "Addis Ababa" }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch37.html
+
+# Chapter 37: `<picker-view>` & `<picker-view-column>`
+
+> `<picker-view>` embeds an inline scrolling wheel selector directly inside your page layout rather than popping up from the bottom.
+
+## In This Chapter
+* Inline Embedded Scroll Wheels
+
+## Rules
+Only `<picker-view-column>` components may be placed inside `<picker-view>`. Each column renders a scrollable wheel directly inside the page.
+
+```maml
+<picker-view indicator-style="height: 50px;" style="width: 100%; height: 200px;">
+  <picker-view-column>
+    <view ma:for="{{years}}" ma:key="*this">{{item}}</view>
+  </picker-view-column>
+</picker-view>
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch38.html
+
+# Chapter 38: `<label>` Element
+
+> `<label>` improves form usability and accessibility by linking a text label to a `<checkbox>`, `<radio>`, or `<switch>` so tapping the text toggles the control.
+
+## In This Chapter
+* Focusing & Triggering Associated Form Controls
+
+## Using `<label>`
+Wrap a control inside `<label>` or link it via `for="controlId"` so tapping the text toggles the control.
+
+```maml
+<checkbox id="agree" />
+<label for="agree">I accept the terms</label>
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch39.html
+
+# Chapter 39: `<navigator>` Element
+
+> `<navigator>` creates declarative page links in MAML (like HTML’s `<a>` tag), supporting push navigation, redirects, tab switching, and URL query parameters.
+
+## In This Chapter
+* Declarative Routing, `open-type`, URL Query Params
+
+## `open-type` Modes
+| Mode | Behavior |
+| :--- | :--- |
+| `navigate` | Push new page onto stack |
+| `redirect` | Replace current page |
+| `switchTab` | Switch to a `tabBar` page |
+| `navigateBack` | Go back `delta` pages |
+
+:::tryit
+title: Navigator Link
+maml: |
+  <view class="card">
+    <navigator url="/pages/detail/detail?id=42" open-type="navigate">
+      <button class="btn">Go to Detail (id=42)</button>
+    </navigator>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .btn { width: 100%; background: #04AA6D; color: #fff; border: none; padding: 10px; border-radius: 6px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch40.html
+
+# Chapter 40: `<image>` Element
+
+> `<image>` displays JPG, PNG, SVG, and GIF images in MAML, with `mode` options (`aspectFit`, `aspectFill`, `widthFix`) to control cropping and scaling.
+
+## In This Chapter
+* Image Loading, `mode` Cropping, `lazy-load`
+
+## Common `mode` Values
+`scaleToFill`, `aspectFit`, `aspectFill`, `widthFix`.
+
+:::tryit
+title: Image Component
+maml: |
+  <view class="card">
+    <image class="img" mode="aspectFit" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='90'><rect width='200' height='90' rx='10' fill='%2304AA6D'/><text x='100' y='52' font-size='20' font-family='sans-serif' fill='white' text-anchor='middle'>Macle Image</text></svg>" />
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; text-align: center; }
+  .img { width: 200px; height: 90px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch41.html
+
+# Chapter 41: `<video>` Element
+
+> `<video>` embeds a native video player with playback controls, fullscreen support, and programmatic control via `ma.createVideoContext()`.
+
+## In This Chapter
+* Video Playback, `controls`, Full-Screen Events
+
+## `<video>` Example
+```maml
+<video id="myVideo" src="https://example.com/clip.mp4" controls="true" autoplay="false" />
+```
+
+Control playback in JS via `ma.createVideoContext('myVideo')`.
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch42.html
+
+# Chapter 42: `<audio>` Element
+
+> `<audio>` plays music or voice clips inside your page and can be controlled from JavaScript using `ma.createAudioContext()`.
+
+## In This Chapter
+* Audio Streaming & `AudioContext`
+
+## `<audio>` Example
+```maml
+<audio id="myAudio" src="{{audioUrl}}" name="Track 1" controls="true" />
+```
+
+Control playback programmatically with `ma.createAudioContext('myAudio')`.
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch43.html
+
+# Chapter 43: `<camera>` Element
+
+> `<camera>` embeds the device camera directly inside your MAML layout for taking photos, recording video, or scanning QR codes.
+
+## In This Chapter
+* In-App Camera Viewports & Frame Capture
+
+## `<camera>` Example
+```maml
+<camera device-position="back" flash="auto" style="width: 100%; height: 300px;" />
+```
+
+Capture photos or video using `ma.createCameraContext()`.
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch44.html
+
+# Chapter 44: `<web-view>` Element
+
+> `<web-view>` hosts an external H5 web page inside your mini-program, automatically filling the entire screen and supporting page messaging.
+
+## In This Chapter
+* Embedding External H5 Pages & Messaging
+
+## `<web-view>` Rules
+`<web-view>` automatically fills the entire mini-program page:
+
+```maml
+<web-view src="https://example.com/help" bindmessage="onWebMessage" />
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch45.html
+
+# Chapter 45: `<page-meta>` Element
+
+> `<page-meta>` is a special root node that lets you dynamically update page-level properties like background color and root font size from MAML.
+
+## In This Chapter
+* Dynamically Altering Root Page Attributes
+
+## `<page-meta>` Example
+Must be the first node in a page's `.maml` file when used:
+
+```maml
+<page-meta background-color="#f0f0f0" page-font-size="16px" />
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch46.html
+
+# Chapter 46: `<map>` Element
+
+> `<map>` renders an interactive map with markers, user location, and zoom controls, paired with `ma.createMapContext()`.
+
+## In This Chapter
+* Rendering Maps, Markers, and Geographic Controls
+
+## `<map>` Example
+```maml
+<map id="cityMap" longitude="38.74" latitude="9.03" scale="14" markers="{{markers}}" style="width: 100%; height: 300px;" />
+```
+
+Control the map programmatically with `ma.createMapContext('cityMap')`.
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch47.html
+
+# Chapter 47: MASS Introduction & `rpx`
+
+> MASS (Macle Style Sheets) styles MAML components using CSS syntax plus `rpx` (responsive pixels), where every phone screen width equals `750rpx`.
+
+## In This Chapter
+* 750rpx Screen-Width Standard
+
+## Responsive Pixels (`rpx`)
+Macle defines every device screen width as **`750rpx`**. On a 375px screen, `2rpx = 1px`.
+
+:::tryit
+title: 750rpx Card
+maml: |
+  <view class="banner"><text>32rpx Padding &bull; 34rpx Text</text></view>
+mass: |
+  .banner { background: #04AA6D; color: #fff; padding: 32rpx; border-radius: 16rpx; font-size: 34rpx; text-align: center; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch48.html
+
+# Chapter 48: MASS Selectors
+
+> MASS supports class, ID, element, and grouped selectors so you can target components cleanly while keeping styles scoped to each page.
+
+## In This Chapter
+* Class Selectors, ID Rules & Component Restrictions
+
+## Supported Selectors
+| Selector | Example | Notes |
+| :--- | :--- | :--- |
+| Class | `.card { ... }` | Recommended for all styling |
+| ID | `#header { ... }` | Unique element styling |
+| Element | `view { ... }` | Tag-level rules |
+| Grouping | `.a, .b { ... }` | Shared rules |
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch49.html
+
+# Chapter 49: MASS `@import`
+
+> `@import` lets you split shared colors, typography, and spacing into reusable `.mass` files and import them into `app.mass` or any page.
+
+## In This Chapter
+* Modular Stylesheet Imports
+
+## Importing Shared Styles
+```css
+/* pages/home/home.mass */
+@import "../../common/theme.mass";
+.title { color: #04AA6D; }
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch50.html
+
+# Chapter 50: MASS Flexbox
+
+> Flexbox (`display: flex`) is the primary layout system in MASS for aligning rows, columns, cards, and responsive grids.
+
+## In This Chapter
+* Building Responsive Mini-App Card Layouts
+
+:::tryit
+title: Flexbox Row & Alignment
+maml: |
+  <view class="flex">
+    <view class="box">A</view>
+    <view class="box">B</view>
+    <view class="box">C</view>
+  </view>
+mass: |
+  .flex { display: flex; justify-content: space-between; gap: 16rpx; }
+  .box { flex: 1; background: #04AA6D; color: #fff; padding: 28rpx; text-align: center; border-radius: 12rpx; font-weight: bold; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch51.html
+
+# Chapter 51: SJS Introduction
+
+> SJS (Safe JavaScript) is a lightweight scripting language that runs directly in the Rendering Layer to format data or drive animations without bridge lag.
+
+## In This Chapter
+* View-Thread Execution vs. Logic Bridge
+
+## What is SJS?
+**SJS (Safe JavaScript)** runs directly in the **Rendering Layer** so formatting and gesture animations do not wait for cross-thread bridge messages.
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch52.html
+
+# Chapter 52: SJS Syntax & Limitations
+
+> SJS uses an ES5-compatible subset (`var`, `function`, `module.exports`) and is isolated from `ma.*` APIs so it remains fast and safe on the view thread.
+
+## In This Chapter
+* ES5 Subset & `module.exports`
+
+## Example
+```javascript
+// helper.sjs
+var format = function(v) { return "ETB " + v; };
+module.exports = { format: format };
+```
+
+:::note
+**NOTE:** SJS uses ES5 (`var`, `function`) and cannot call `ma.*` APIs.
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch53.html
+
+# Chapter 53: SJS Response Events
+
+> SJS response events let you handle `touchstart` and `touchmove` gestures directly on the rendering thread using `instance.setStyle()` for smooth 60fps UI.
+
+## In This Chapter
+* Smooth Drag Gestures with `ownerInstance.setStyle`
+
+## Rendering-Layer Event Response
+SJS can intercept touch events (`touchstart`, `touchmove`) and call `instance.setStyle({ transform: ... })` at 60fps without crossing to the Logic Layer.
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch54.html
+
+# Chapter 54: SJS to Logic Communication
+
+> When an SJS gesture finishes on the rendering layer, `ownerInstance.callMethod()` bridges back to call a method on your `Page()` in the Logic Layer.
+
+## In This Chapter
+* Calling Page Methods via `ownerInstance.callMethod()`
+
+## Crossing Back to Logic
+```javascript
+// Inside .sjs event handler
+ownerInstance.callMethod("onGestureComplete", { offset: 120 });
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch55.html
+
+# Chapter 55: Event Handling (`bind` vs `catch`)
+
+> Macle event attributes connect UI taps to Page JS functions: `bindtap` lets the event bubble up to parent views, while `catchtap` stops bubbling.
+
+## In This Chapter
+* Bubbling (`bindtap`) vs. Stopping Propagation (`catchtap`)
+
+## `bind` vs. `catch`
+* **`bindtap`**: Event bubbles up to parent `<view>` handlers.
+* **`catchtap`**: Stops the event from bubbling to parents.
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch56.html
+
+# Chapter 56: Event Object & `dataset`
+
+> HTML-style `data-*` attributes let you attach custom values (like item IDs or names) to MAML elements and read them in `event.currentTarget.dataset`.
+
+## In This Chapter
+* Passing Parameters with `data-*`
+
+:::tryit
+title: Event Dataset Tap
+maml: |
+  <view class="card">
+    <button class="btn" data-name="Espresso" bindtap="pick">Order Espresso</button>
+    <button class="btn" data-name="Macchiato" bindtap="pick">Order Macchiato</button>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
+  .btn { padding: 10px; background: #f3f4f6; border: 1px solid #ccc; border-radius: 6px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch57.html
+
+# Chapter 57: `this.setData()` Rules
+
+> `this.setData()` is the bridge that updates your UI from Page JS. Batch updates together and keep payloads under 1024 KB to avoid lag.
+
+## In This Chapter
+* Batch Updates, Payload Limits & Avoiding Lag
+
+## Best Practices
+1. Always call `this.setData({ key: value })` — never mutate `this.data` directly.
+2. Batch multiple updates into one `setData` call.
+3. Keep each `setData` payload under **1024 KB**; avoid sending huge arrays unnecessarily.
+
+:::tryit
+title: Live setData Counter
+maml: |
+  <view class="box">
+    <text class="num">{{count}}</text>
+    <button class="btn" bindtap="increment">+1 setData()</button>
+  </view>
+mass: |
+  .box { padding: 20px; background: #fff; border-radius: 8px; text-align: center; }
+  .num { display: block; font-size: 36px; font-weight: bold; color: #04AA6D; margin-bottom: 12px; }
+  .btn { background: #04AA6D; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; }
+data: |
+  { "count": 0 }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch58.html
+
+# Chapter 58: Routing APIs
+
+> Macle’s routing APIs (`ma.navigateTo`, `ma.redirectTo`, `ma.switchTab`, `ma.navigateBack`) let you navigate between pages programmatically from JS.
+
+## In This Chapter
+* `ma.navigateTo`, `ma.redirectTo`, `ma.switchTab`, `ma.navigateBack`
+
+```javascript
+ma.navigateTo({ url: "/pages/detail/detail?id=5" });
+ma.navigateBack({ delta: 1 });
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch59.html
+
+# Chapter 59: Interactive Feedback APIs
+
+> Interactive feedback APIs (`ma.showToast`, `ma.showModal`, `ma.showLoading`) display native alerts, loading spinners, and confirmation dialogs.
+
+## In This Chapter
+* `ma.showToast`, `ma.showModal`, `ma.showLoading`
+
+:::tryit
+title: ma.showToast() Demo
+maml: |
+  <view class="card">
+    <button class="btn" bindtap="showDemoToast">Trigger ma.showToast()</button>
+  </view>
+mass: |
+  .card { padding: 20px; background: #fff; border-radius: 8px; text-align: center; }
+  .btn { background: #04AA6D; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; }
+data: |
+  {}
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch60.html
+
+# Chapter 60: Local Storage APIs
+
+> Local storage APIs (`ma.setStorage`, `ma.getStorage`, `ma.removeStorage`) persist small key-value data on the user’s device across sessions.
+
+## In This Chapter
+* `ma.setStorage`, `ma.getStorage`, `ma.removeStorage`
+
+```javascript
+ma.setStorageSync("userToken", "xyz");
+const token = ma.getStorageSync("userToken");
+ma.removeStorageSync("userToken");
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch61.html
+
+# Chapter 61: Network Requests
+
+> `ma.request()` sends HTTPS network requests to your backend APIs with custom headers, HTTP methods, and success/fail callbacks.
+
+## In This Chapter
+* `ma.request` Headers, Methods & Callbacks
+
+```javascript
+ma.request({
+  url: "https://api.example.com/orders",
+  method: "GET",
+  header: { "content-type": "application/json" },
+  success(res) { console.log(res.data); },
+  fail(err) { console.error(err); }
+});
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch62.html
+
+# Chapter 62: WebSockets
+
+> Macle WebSocket APIs (`ma.connectSocket`, `ma.sendSocketMessage`, `ma.onSocketMessage`) enable real-time, two-way communication for chat or live updates.
+
+## In This Chapter
+* `ma.connectSocket`, Sending & Receiving Real-Time Data
+
+```javascript
+ma.connectSocket({ url: "wss://ws.example.com" });
+ma.onSocketOpen(() => ma.sendSocketMessage({ data: "ping" }));
+ma.onSocketMessage((res) => console.log("Received:", res.data));
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch63.html
+
+# Chapter 63: Custom Component Setup
+
+> Custom components let you package reusable UI and logic using `Component()`, then register them in any page’s `.json` via `usingComponents`.
+
+## In This Chapter
+* `Component()` Constructor & `usingComponents`
+
+```json
+// component.json
+{ "component": true }
+```
+
+```json
+// page.json
+{ "usingComponents": { "my-card": "/components/my-card/my-card" } }
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch64.html
+
+# Chapter 64: Component `properties` & `data`
+
+> Inside `Component()`, `properties` defines the public inputs passed from a parent page, while `data` holds the component’s private internal state.
+
+## In This Chapter
+* Defining Inputs, Types, and Observers
+
+```javascript
+Component({
+  properties: {
+    title: { type: String, value: "Untitled" }
+  },
+  data: { internalCount: 0 }
+});
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch65.html
+
+# Chapter 65: Component `<slot>`
+
+> `<slot>` lets a parent page inject custom MAML markup inside a custom component, supporting both single default slots and multiple named slots.
+
+## In This Chapter
+* Single Slot & Multiple Named Slots
+
+```maml
+<!-- Component template -->
+<view class="card">
+  <slot name="header"></slot>
+  <slot></slot>
+</view>
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch66.html
+
+# Chapter 66: Component Custom Events
+
+> Custom components communicate back to their parent page by calling `this.triggerEvent("eventName", detail)`, which the parent listens to with `bindeventName`.
+
+## In This Chapter
+* `this.triggerEvent` to Notify Parent Pages
+
+```javascript
+// Inside component method
+this.triggerEvent("confirm", { id: 123 });
+```
+
+```maml
+<!-- Parent page -->
+<my-card bindconfirm="onCardConfirm" />
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch67.html
+
+# Chapter 67: Subpackages (`subPackages`)
+
+> Subpackages (`subPackages` in `app.json`) split your mini-program into smaller bundles so users only download the main package at first launch.
+
+## In This Chapter
+* Code Splitting & Main Bundle Size Reduction
+
+```json
+// app.json
+{
+  "pages": ["pages/index/index"],
+  "subPackages": [
+    { "root": "packageShop", "pages": ["pages/cart/cart"] }
+  ]
+}
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch68.html
+
+# Chapter 68: Preload Rules (`preloadRule`)
+
+> `preloadRule` in `app.json` downloads subpackages silently in the background when a user visits a specific page, making navigation feel instant.
+
+## In This Chapter
+* Background Downloading of Subpackages
+
+```json
+// app.json
+{
+  "preloadRule": {
+    "pages/index/index": { "network": "all", "packages": ["packageShop"] }
+  }
+}
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch69.html
+
+# Chapter 69: Security Rules
+
+> Macle security rules protect user data: keep secrets on your backend, enforce HTTPS/WSS, and validate all inputs server-side.
+
+## In This Chapter
+* Frontend Hardening, Token Storage & Injection Defense
+
+## Security Checklist
+* Never store secrets or signing private keys inside mini-program JS code.
+* Always use **HTTPS** (`https://`) and **WSS** (`wss://`) endpoints.
+* Validate user input on your backend server, not only in MAML/JS.
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch70.html
+
+# Chapter 70: Building & Release
+
+> Preparing a Macle mini-program for launch involves signing with an RSA private key (`signSetting`), packing `app.zip`, and testing in the Super App portal.
+
+## In This Chapter
+* Compiling `app.zip`, `signSetting`, and Portal Sandbox Testing
+
+## Release Pipeline
+1. Configure your RSA key in **Signature Private Key Management** (`signSetting`).
+2. Run **Packing** in Macle DevTools to export the signed `app.zip` bundle.
+3. Upload to the Super App portal for sandbox testing and production release.
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch71.html
+
+# Chapter 71: `ma.*` System & Base APIs
+
+> System & Base APIs (`ma.getSystemInfoSync`, `ma.canIUse`, `ma.getUpdateManager`) let your app inspect device dimensions, check API support, and manage updates.
+
+## In This Chapter
+
+* `ma.getSystemInfoSync()` & `ma.getSystemSetting()`
+* `ma.canIUse()` Feature Detection
+* `ma.getLaunchOptionsSync()` & `ma.getUpdateManager()`
+
+---
+
+## Querying System Info
+
+```javascript
+const info = ma.getSystemInfoSync();
+console.log(info.platform, info.screenWidth, info.statusBarHeight);
+```
+
+## Checking API Availability (`ma.canIUse`)
+
+```javascript
+if (ma.canIUse("button.open-type.getUserInfo")) {
+  // Safe to use
+}
+```
+
+| API | Purpose |
+| :--- | :--- |
+| `ma.getSystemInfoSync` | Synchronously get device model, OS, screen dimensions |
+| `ma.getStatusBarHeight` | Get status bar height for custom headers |
+| `ma.getLaunchOptionsSync` | Get startup scene and query parameters |
+| `ma.getUpdateManager` | Listen for and apply new mini-program versions |
+| `ma.base64ToArrayBuffer` / `ma.arrayBufferToBase64` | Binary/Base64 conversion |
+
+:::tryit
+title: System Info Card
+maml: |
+  <view class="card">
+    <text class="h">ma.getSystemInfoSync()</text>
+    <text class="row">Platform: {{platform}}</text>
+    <text class="row">Screen: {{width}} &times; {{height}}</text>
+    <text class="row">Status Bar: {{statusBar}}px</text>
+  </view>
+mass: |
+  .card { padding: 16px; background: #fff; border-radius: 8px; }
+  .h { display: block; font-weight: bold; color: #04AA6D; margin-bottom: 10px; }
+  .row { display: block; padding: 6px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+data: |
+  { "platform": "Android / iOS", "width": 375, "height": 812, "statusBar": 44 }
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch72.html
+
+# Chapter 72: `ma.*` Media & Camera APIs
+
+> Media & Camera APIs (`ma.chooseImage`, `ma.previewImage`, `ma.createCameraContext`) give your mini-program access to photos, video, audio, and the camera.
+
+## In This Chapter
+
+* `ma.chooseImage`, `ma.previewImage`, `ma.compressImage`
+* `ma.chooseVideo` & `ma.createAudioContext`
+* `ma.createCameraContext()` & `ma.getRecorderManager()`
+
+---
+
+## Choosing & Previewing Images
+
+```javascript
+ma.chooseImage({
+  count: 3,
+  sizeType: ["compressed"],
+  sourceType: ["album", "camera"],
+  success(res) {
+    ma.previewImage({ urls: res.tempFilePaths });
+  }
+});
+```
+
+| API | Purpose |
+| :--- | :--- |
+| `ma.chooseImage` | Pick photos from album or take a new photo |
+| `ma.previewImage` | Full-screen zoomable image viewer |
+| `ma.compressImage` | Compress image quality before upload |
+| `ma.saveImageToPhotosAlbum` | Save an image to the phone gallery |
+| `ma.createCameraContext` | `takePhoto()`, `startRecord()`, `stopRecord()`, `setZoom()` |
+| `ma.getRecorderManager` | Global audio recording manager |
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch73.html
+
+# Chapter 73: `ma.*` File System APIs
+
+> File System APIs (`ma.getFileSystemManager()`, `ma.downloadFile`, `ma.uploadFile`) let your app read, write, download, upload, and open documents locally.
+
+## In This Chapter
+
+* `ma.getFileSystemManager()`
+* `ma.downloadFile` & `ma.uploadFile`
+* `ma.openDocument`
+
+---
+
+## Using `FileSystemManager`
+
+```javascript
+const fs = ma.getFileSystemManager();
+const filePath = `${ma.env.USER_DATA_PATH}/notes.txt`;
+
+fs.writeFile({
+  filePath,
+  data: "Hello Macle File!",
+  encoding: "utf8",
+  success() {
+    fs.readFile({
+      filePath,
+      encoding: "utf8",
+      success(res) { console.log(res.data); }
+    });
+  }
+});
+```
+
+| API | Purpose |
+| :--- | :--- |
+| `ma.downloadFile` | Download a remote file over HTTPS to a temp path |
+| `ma.uploadFile` | Upload a local file via `multipart/form-data` |
+| `ma.openDocument` | Open PDF/Office documents natively |
+| `FileSystemManager.mkdir` / `readdir` / `unlink` | Create dirs, list files, delete files |
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch74.html
+
+# Chapter 74: `ma.*` Device, Scan & Clipboard APIs
+
+> Device APIs (`ma.scanCode`, `ma.getClipboardData`, `ma.getBatteryInfo`, `ma.makePhoneCall`) integrate QR scanning, clipboard, battery, and phone calls.
+
+## In This Chapter
+
+* `ma.scanCode` QR/Barcode Scanner
+* `ma.getClipboardData` & `ma.setClipboardData`
+* `ma.getBatteryInfo`, `ma.getNetworkType`, `ma.makePhoneCall`
+
+---
+
+## Scanning QR Codes (`ma.scanCode`)
+
+```javascript
+ma.scanCode({
+  onlyFromCamera: true,
+  success(res) {
+    console.log("Scanned:", res.result);
+  }
+});
+```
+
+## Clipboard & Phone
+
+```javascript
+ma.setClipboardData({ data: "TXN-9981" });
+ma.makePhoneCall({ phoneNumber: "+251900000000" });
+```
+
+| API | Purpose |
+| :--- | :--- |
+| `ma.scanCode` | Open QR/barcode scanner |
+| `ma.getNetworkType` / `ma.isOnline` | Check Wi-Fi / 4G / offline status |
+| `ma.getBatteryInfo` | Read current device battery level |
+| `ma.setClipboardData` / `ma.getClipboardData` | Read or write system clipboard |
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch75.html
+
+# Chapter 75: `ma.*` Location & Map APIs
+
+> Location APIs (`ma.getLocation`, `ma.createMapContext`) retrieve GPS coordinates and control interactive maps inside your mini-program.
+
+## In This Chapter
+
+* `ma.getLocation()` Coordinates & Speed
+* `ma.createMapContext()`
+* `locationPrePull` Pre-Fetching
+
+---
+
+## Getting Current Location
+
+```javascript
+ma.getLocation({
+  type: "gcj02",
+  success(res) {
+    console.log("Lat:", res.latitude, "Lon:", res.longitude);
+  }
+});
+```
+
+:::note
+**NOTE:** `ma.getLocation` requires `scope.location` user authorization. Avoid calling it in a tight loop to conserve battery.
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch76.html
+
+# Chapter 76: `ma.*` Bluetooth (BLE) APIs
+
+> Bluetooth Low Energy (BLE) APIs (`ma.openBluetoothAdapter`, `ma.createBLEConnection`) let your mini-program discover, connect to, and communicate with nearby BLE hardware.
+
+## In This Chapter
+
+* Initializing & Scanning BLE Devices
+* Connecting & Writing Characteristics
+
+---
+
+## Standard BLE Connection Flow
+
+```javascript
+ma.openBluetoothAdapter({
+  success() {
+    ma.startBluetoothDevicesDiscovery({
+      success() {
+        ma.onBluetoothDeviceFound((res) => {
+          console.log("Found BLE device:", res.devices);
+        });
+      }
+    });
+  }
+});
+```
+
+| API | Purpose |
+| :--- | :--- |
+| `ma.openBluetoothAdapter` / `closeBluetoothAdapter` | Initialize / close Bluetooth module |
+| `ma.startBluetoothDevicesDiscovery` / `stopBluetoothDevicesDiscovery` | Start / stop scanning |
+| `ma.createBLEConnection` / `closeBLEConnection` | Connect / disconnect a BLE device |
+| `ma.getBLEDeviceServices` / `getBLEDeviceCharacteristics` | Discover GATT services & characteristics |
+| `ma.writeBLECharacteristicValue` | Write binary data to a BLE characteristic |
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch77.html
+
+# Chapter 77: `ma.*` Auth, User & Payment APIs
+
+> Auth & Payment APIs (`ma.getAuthCode`, `ma.getOpenUserInfo`, `ma.tradePay`) connect your mini-program to Super App user login and checkout.
+
+## In This Chapter
+
+* `ma.getAuthCode` & `ma.getOpenUserInfo`
+* `ma.authorize`, `ma.getSetting`, `ma.cancelAuthorize`
+* `ma.tradePay` Super App Payments
+
+---
+
+## Password-Free Login (`ma.getAuthCode`)
+
+```javascript
+ma.getAuthCode({
+  scopes: ["auth_user"],
+  success(res) {
+    // Send res.authCode to your backend server to verify login
+    console.log("Auth code:", res.authCode);
+  }
+});
+```
+
+## Super App Payment (`ma.tradePay`)
+
+```javascript
+ma.tradePay({
+  orderStr: "...", // Signed order string from your backend
+  success(res) {
+    console.log("Payment result:", res);
+  }
+});
+```
+
+:::note
+**NOTE:** Always generate and sign payment order strings on your **backend server**, never inside the mini-program frontend.
+:::
+
+
+---
+URL: https://ethiotech.schools/courses/macle-dsl/ch78.html
+
+# Chapter 78: `ma.*` API Quick Index
+
+> This quick index groups all core and extended `ma.*` APIs by category so you can find the right interface in seconds.
+
+Complete category summary of Macle's **`ma.*`** APIs:
+
+| Module | Key `ma.*` Interfaces |
+| :--- | :--- |
+| **Routing** | `ma.navigateTo`, `ma.redirectTo`, `ma.switchTab`, `ma.reLaunch`, `ma.navigateBack`, `ma.exitMiniProgram` |
+| **UI Feedback** | `ma.showToast`, `ma.hideToast`, `ma.showLoading`, `ma.hideLoading`, `ma.showModal`, `ma.capsuleStyle`, `ma.hideTabBar` |
+| **Storage** | `ma.setStorage`, `ma.setStorageSync`, `ma.getStorage`, `ma.getStorageSync`, `ma.removeStorage`, `ma.clearStorage` |
+| **Network** | `ma.request`, `ma.uploadFile`, `ma.downloadFile`, `ma.connectSocket`, `ma.closeSocket`, `ma.getNetworkType`, `ma.isOnline` |
+| **System & Base** | `ma.getSystemInfoSync`, `ma.getSystemSetting`, `ma.getStatusBarHeight`, `ma.canIUse`, `ma.getLaunchOptionsSync`, `ma.getUpdateManager` |
+| **Media & Camera** | `ma.chooseImage`, `ma.previewImage`, `ma.compressImage`, `ma.chooseVideo`, `ma.createAudioContext`, `ma.createVideoContext`, `ma.createCameraContext`, `ma.getRecorderManager` |
+| **Files** | `ma.getFileSystemManager`, `ma.openDocument`, `ma.getFileInfo`, `ma.getSavedFileList` |
+| **Device & Location** | `ma.scanCode`, `ma.getLocation`, `ma.createMapContext`, `ma.makePhoneCall`, `ma.getBatteryInfo`, `ma.setClipboardData`, `ma.getClipboardData` |
+| **Bluetooth (BLE)** | `ma.openBluetoothAdapter`, `ma.startBluetoothDevicesDiscovery`, `ma.createBLEConnection`, `ma.writeBLECharacteristicValue` |
+| **Auth & Payment** | `ma.getAuthCode`, `ma.getOpenUserInfo`, `ma.authorize`, `ma.getSetting`, `ma.cancelAuthorize`, `ma.tradePay` |
+
+
+# Course: Macle H5 + JSSDK
+Build web-based mini-programs using HTML5 and the Macle JSSDK.
+
+
+---
+URL: https://ethiotech.schools/courses/macle-h5/ch01.html
+
+# Chapter 1: H5 Mini-Program Intro
+
+> An H5 Mini-Program lets you run an existing web SPA (HTML/CSS/JS, Vue, or React) inside Macle's WebView container while calling native `ma.*` capabilities through the Macle JSSDK.
+
+## In This Chapter
+* When to Choose H5 vs. Native DSL
+* H5 Mini-Program Architecture
+* Required Dependencies (Macle JSSDK & vConsole)
+
+---
+
+## H5 vs. Native DSL
+
+| Feature | Native DSL | H5 + JSSDK |
+| :--- | :--- | :--- |
+| **UI Language** | MAML + MASS | Standard HTML + CSS |
+| **Startup Speed** | Fastest (native dual-thread) | WebView load time |
+| **Best For** | New high-performance mini-apps | Migrating existing web SPAs |
+
+---
+
+## Including the Macle JSSDK
+
+Load the Macle JSSDK in your `index.html` to bridge web JavaScript to native `ma.*` APIs:
+
+```html
+<script src="https://macle-sdk-path/macle-jssdk.js"></script>
+```
+
+
+---
+URL: https://ethiotech.schools/courses/macle-h5/ch02.html
+
+# Chapter 2: H5 Config & JSSDK
+
+> Every H5 Mini-Program requires `project.config.json`, `app-config.json`, `.macle.config.json`, and `index.html` to configure routing, permissions, and native JSSDK bridges.
+
+## In This Chapter
+* Required H5 Root Files
+* Calling `ma.miniProgram` & Native APIs
+
+---
+
+## Required Root Files
+
+```text
+/
+├── project.config.json   # Project metadata & AppID
+├── app-config.json       # Window & page configuration
+├── .macle.config.json    # H5 build & entry URL config
+└── index.html            # Web SPA entry loading Macle JSSDK
+```
+
+## Calling JSSDK APIs
+
+```javascript
+ma.miniProgram.getEnv((res) => {
+  console.log("Running in Macle:", res.miniprogram);
+});
+```

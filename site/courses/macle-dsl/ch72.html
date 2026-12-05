@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>72. ma.* Media &amp; Camera — Macle Native DSL | EthioTech Schools</title>
+  <meta name="description" content="Media &amp; Camera APIs (ma.chooseImage, ma.previewImage, ma.createCameraContext) give your mini-program access to photos, video, audio, and the camera." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ethiotech.schools/courses/macle-dsl/ch72.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="72. ma.* Media &amp; Camera — Macle Native DSL | EthioTech Schools" />
+  <meta property="og:description" content="Media &amp; Camera APIs (ma.chooseImage, ma.previewImage, ma.createCameraContext) give your mini-program access to photos, video, audio, and the camera." />
+  <meta property="og:url" content="https://ethiotech.schools/courses/macle-dsl/ch72.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="72. ma.* Media &amp; Camera — Macle Native DSL | EthioTech Schools" />
+  <meta name="twitter:description" content="Media &amp; Camera APIs (ma.chooseImage, ma.previewImage, ma.createCameraContext) give your mini-program access to photos, video, audio, and the camera." />
+  <link rel="stylesheet" href="../../css/ethiotech.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"72. ma.* Media & Camera","description":"Media & Camera APIs (ma.chooseImage, ma.previewImage, ma.createCameraContext) give your mini-program access to photos, video, audio, and the camera.","proficiencyLevel":"Beginner","isPartOf":{"@type":"Course","name":"Macle Native DSL","description":"Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.","provider":{"@type":"Organization","name":"EthioTech Schools"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EthioTech Schools","item":"https://ethiotech.schools/"},{"@type":"ListItem","position":2,"name":"Macle Native DSL","item":"https://ethiotech.schools/#macle-dsl/ch01"},{"@type":"ListItem","position":3,"name":"72. ma.* Media & Camera","item":"https://ethiotech.schools/courses/macle-dsl/ch72.html"}]}}</script>
+</head>
+<body>
+  <header class="top-header">
+    <a href="../../index.html#macle-dsl/ch72" class="brand">
+      <span class="brand-wordmark">
+        <span class="brand-name">EthioTech Schools</span>
+        <span class="brand-sub">MACLE DSL</span>
+      </span>
+    </a>
+    <a class="w3-btn" href="../../index.html#macle-dsl/ch72">Open Interactive Lab &#9656;</a>
+  </header>
+  <div class="content-stage">
+    <main class="main-content">
+      <div class="chapter-breadcrumb">MACLE DSL &bull; Module 14: Extended ma.* APIs</div>
+      <article><h1>Chapter 72: <code class="w3-codespan">ma.*</code> Media &amp; Camera APIs</h1>
+<div class="w3-panel w3-intro"><p>Media &amp; Camera APIs (<code class="w3-codespan">ma.chooseImage</code>, <code class="w3-codespan">ma.previewImage</code>, <code class="w3-codespan">ma.createCameraContext</code>) give your mini-program access to photos, video, audio, and the camera.</p></div>
+<h2>In This Chapter</h2>
+<ul class="w3-ul-disc">
+<li><code class="w3-codespan">ma.chooseImage</code>, <code class="w3-codespan">ma.previewImage</code>, <code class="w3-codespan">ma.compressImage</code></li>
+<li><code class="w3-codespan">ma.chooseVideo</code> &amp; <code class="w3-codespan">ma.createAudioContext</code></li>
+<li><code class="w3-codespan">ma.createCameraContext()</code> &amp; <code class="w3-codespan">ma.getRecorderManager()</code></li>
+</ul>
+<hr class="w3-hr" />
+<h2>Choosing &amp; Previewing Images</h2>
+
+        <div class="w3-example">
+          <div class="w3-code notranslate lang-javascript">ma.chooseImage({
+  count: 3,
+  sizeType: ["compressed"],
+  sourceType: ["album", "camera"],
+  success(res) {
+    ma.previewImage({ urls: res.tempFilePaths });
+  }
+});</div>
+        </div>
+      
+<div class="w3-responsive"><table class="ws-table-all"><thead><tr><th>API</th><th>Purpose</th></tr></thead><tbody><tr><td><code class="w3-codespan">ma.chooseImage</code></td><td>Pick photos from album or take a new photo</td></tr><tr><td><code class="w3-codespan">ma.previewImage</code></td><td>Full-screen zoomable image viewer</td></tr><tr><td><code class="w3-codespan">ma.compressImage</code></td><td>Compress image quality before upload</td></tr><tr><td><code class="w3-codespan">ma.saveImageToPhotosAlbum</code></td><td>Save an image to the phone gallery</td></tr><tr><td><code class="w3-codespan">ma.createCameraContext</code></td><td><code class="w3-codespan">takePhoto()</code>, <code class="w3-codespan">startRecord()</code>, <code class="w3-codespan">stopRecord()</code>, <code class="w3-codespan">setZoom()</code></td></tr><tr><td><code class="w3-codespan">ma.getRecorderManager</code></td><td>Global audio recording manager</td></tr></tbody></table></div></article>
+    </main>
+  </div>
+</body>
+</html>
