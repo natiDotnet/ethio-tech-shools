@@ -31,6 +31,7 @@ jobs:
       - name: Build & Validate (Quality Gate)
         env:
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL || 'https://ethiotech.schools' }}
+          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID || '' }}
         run: npm run check
 
       - name: Upload GitHub Pages artifact

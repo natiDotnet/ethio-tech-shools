@@ -14,6 +14,25 @@
   const themeToggle = document.getElementById('themeToggle');
   const readingProgress = document.getElementById('readingProgress');
 
+  // --- Google Analytics 4 (GA4) ---
+  const gaId = catalog.analyticsId || '';
+  if (gaId && /^G-[A-Z0-9]+$/i.test(gaId)) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId, { send_page_view: false });
+  }
+
+  function trackEvent(name, params = {}) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, params);
+    }
+  }
+
   // --- Preferences & Per-Course Progress (localStorage) ---
   const COMPLETED_KEY = 'macle_completed_v2';
   const THEME_KEY = 'macle_dark_mode';
@@ -155,6 +174,7 @@
         if (set.has(chId)) set.delete(chId);
         else set.add(chId);
         saveCompletedSet(course.id, set);
+        if (set.has(chId)) trackEvent('complete_chapter', { course_id: course.id, chapter_id: chId });
         renderNavButtons(course, flat, currentIndex, chId);
         renderSidebar(course, chId, flat, searchInput.value);
       });
@@ -236,6 +256,10 @@
     if (metaDesc && chapter.summary) metaDesc.setAttribute('content', chapter.summary);
     const canonicalLink = document.querySelector('link[rel="canonical"]');
     if (canonicalLink) canonicalLink.setAttribute('href', `https://ethiotech.schools/courses/${course.id}/${chapter.id}.html`);
+    trackEvent('page_view', {
+      page_title: document.title,
+      page_path: `/courses/${course.id}/${chapter.id}.html`
+    });
     sidebarEl.classList.remove('open');
     sidebarBackdrop?.classList.remove('open');
     window.scrollTo(0, 0);
@@ -436,6 +460,7 @@
     tabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === 'maml'));
     editor.value = currentState.maml;
     modal.classList.add('open');
+    trackEvent('open_live_lab', { example_id: exId, example_title: ex.title });
     runSimulator();
   };
 

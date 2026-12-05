@@ -249,7 +249,19 @@ function markdownToHtml(md, chapterId) {
 const SITE_DIR = path.join(ROOT, 'site');
 const SITE_COURSES_DIR = path.join(SITE_DIR, 'courses');
 const BASE_URL = process.env.SITE_BASE_URL || 'https://ethiotech.schools';
+const GA_ID = process.env.GA_MEASUREMENT_ID || catalog.analyticsId || '';
 const TODAY = new Date().toISOString().slice(0, 10);
+
+function renderGaSnippet(id) {
+  if (!id || !/^G-[A-Z0-9]+$/i.test(id)) return '';
+  return `  <script async src="https://www.googletagmanager.com/gtag/js?id=${escapeHtml(id)}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '${escapeHtml(id)}');
+  </script>`;
+}
 
 function extractSummary(md) {
   const match = md.replace(/\r\n/g, '\n').match(/^>\s*(.+)$/m);
@@ -301,6 +313,7 @@ function renderStaticChapterHtml(courseMeta, sectionTitle, ch, summary, bodyHtml
   <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
   <meta name="twitter:description" content="${escapeHtml(summary)}" />
   <link rel="stylesheet" href="../../css/ethiotech.css" />
+${renderGaSnippet(GA_ID)}
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body>
@@ -404,6 +417,7 @@ for (const courseMeta of catalog.courses) {
 
 const bundle = {
   platformTitle: catalog.platformTitle,
+  analyticsId: GA_ID,
   defaultCourse: catalog.defaultCourse,
   courseList: catalog.courses.map((c) => ({
     id: c.id,

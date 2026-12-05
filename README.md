@@ -67,5 +67,7 @@ macle-w3schools/
 The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) automatically validates (`npm run check`) on every pull request and deploys `site/` to **GitHub Pages** on pushes to `main` or `master`.
 
 1. In your GitHub repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. *(Optional)* Set a repository variable `SITE_BASE_URL` (e.g. `https://<user>.github.io/<repo>`) for canonical links and `sitemap.xml`.
+2. *(Optional)* Set repository variables in **Settings → Secrets and variables → Actions → Variables**:
+   - `SITE_BASE_URL` (e.g. `https://<user>.github.io/<repo>`) for canonical links and `sitemap.xml`.
+   - `GA_MEASUREMENT_ID` (e.g. `G-XXXXXXXXXX`) to enable Google Analytics 4 visitor & event tracking (`page_view`, `open_live_lab`, `complete_chapter`). You can also set `"analyticsId"` in `content/courses.json` for local builds.
 3. Push to `main`/`master` or trigger **Validate & Deploy EthioTech Schools** manually from the **Actions** tab.

@@ -1,5 +1,6 @@
 window.MACLE_TUTORIAL = {
   "platformTitle": "EthioTech Schools",
+  "analyticsId": "",
   "defaultCourse": "macle-dsl",
   "courseList": [
     {
