@@ -37,15 +37,17 @@ This file defines the mandatory rules, project boundaries, and workflows for **b
 ## 3. Common Agent Workflows
 
 ### Add a Chapter to an Existing Course
-1. Read and follow the chapter authoring skill at `.agents/skills/ethiotech-chapter-author/SKILL.md`.
-2. Create `content/courses/<courseId>/chapters/NN-kebab-case.md` following `STANDARDS.md`.
-3. Register `{ "id": "chNN", "title": "...", "file": "NN-kebab-case.md" }` in `content/courses/<courseId>/chapters.json`.
-4. Run `npm run check` and verify exit code `0`.
+1. Read and follow the general chapter authoring skill at `.agents/skills/ethiotech-chapter-author/SKILL.md`.
+2. If a course-specific skill exists in `.agents/skills/courses/<course-or-family>/SKILL.md` (e.g. `.agents/skills/courses/macle/SKILL.md`), follow its domain rules as well.
+3. Create `content/courses/<courseId>/chapters/NN-kebab-case.md` following `STANDARDS.md`.
+4. Register `{ "id": "chNN", "title": "...", "file": "NN-kebab-case.md" }` in `content/courses/<courseId>/chapters.json`.
+5. Run `npm run check` and verify exit code `0`.
 
 ### Add a New Course
 1. Create `content/courses/<courseId>/chapters.json` and `content/courses/<courseId>/chapters/`.
-2. Register the course in `content/courses.json`.
-3. Run `npm run check` and verify exit code `0`.
+2. *(Optional)* Add a course-specific skill at `.agents/skills/courses/<courseId>/SKILL.md` for domain-specific syntax or lab rules.
+3. Register the course in `content/courses.json`.
+4. Run `npm run check` and verify exit code `0`.
 
 ---
 

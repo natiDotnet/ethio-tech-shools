@@ -6,7 +6,7 @@ All contributors must follow these standards when adding chapters, modifying the
 
 ## 1. Chapter Authoring Standard (EthioTech Format)
 
-Every chapter in `content/courses/<courseId>/chapters/` must follow [`.agents/skills/ethiotech-chapter-author/SKILL.md`](.agents/skills/ethiotech-chapter-author/SKILL.md) and this exact structure:
+Every chapter in `content/courses/<courseId>/chapters/` must follow the general authoring skill at [`.agents/skills/ethiotech-chapter-author/SKILL.md`](.agents/skills/ethiotech-chapter-author/SKILL.md) (plus any course-specific skill in `.agents/skills/courses/<course>/SKILL.md`) and this structure:
 
 1. **H1 Title (Line 1)**: `# Chapter <N>: <Topic>`
 2. **Short Explanation (Lines 2–6)**: A concise `> ...` blockquote (1–2 sentences) explaining *what* the feature is and *why* it exists.
