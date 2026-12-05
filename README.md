@@ -33,8 +33,8 @@ macle-w3schools/
 │           ├── chapters.json
 │           └── chapters/
 ├── site/
-│   ├── index.html             # SPA shell & Try-It modal
-│   ├── css/w3schools.css      # Design tokens, light/dark themes, responsive layout
+│   ├── index.html             # SPA shell & Interactive Live Lab modal
+│   ├── css/ethiotech.css      # EthioTech Schools design tokens, themes & responsive layout
 │   └── js/
 │       ├── app.js             # Router, sidebar renderer, MAML/MASS live simulator
 │       └── tutorial-data.js   # Generated bundle (DO NOT EDIT MANUALLY)

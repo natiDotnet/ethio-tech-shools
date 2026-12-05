@@ -43,7 +43,7 @@ Every chapter in `content/chapters/` must follow this exact structure:
 ## 3. Frontend & Security Standards
 
 - **XSS / HTML Tag Injection**: MAML component names contain `<` and `>` (e.g., `<view>`, `<textarea>`). Any dynamic title or text inserted via `innerHTML` **must** pass through `escapeHtml()`.
-- **Theming**: Use CSS custom properties (`var(--w3-*)`) in `site/css/w3schools.css` so both Light and Dark modes work automatically.
+- **Theming**: Use CSS custom properties (`var(--et-*)`) in `site/css/ethiotech.css` so both Light and Dark modes work automatically.
 - **Responsive Units**: In `:::tryit` MASS examples, `1rpx` is simulated as `0.5px` (`750rpx = 375px` standard).
 
 ---

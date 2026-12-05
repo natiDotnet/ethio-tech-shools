@@ -4,6 +4,7 @@
   const topnavEl = document.getElementById('topnav');
   const sidebarEl = document.getElementById('sidebar');
   const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+  const chapterBreadcrumbEl = document.getElementById('chapterBreadcrumb');
   const chapterBodyEl = document.getElementById('chapterBody');
   const topNavBtnsEl = document.getElementById('topNavBtns');
   const bottomNavBtnsEl = document.getElementById('bottomNavBtns');
@@ -67,12 +68,13 @@
   }
 
   function renderTopnav(activeCourseId) {
-    topnavEl.innerHTML = catalog.courseList
+    const pills = catalog.courseList
       .map((c) => {
-        const cls = c.id === activeCourseId ? 'active' : '';
+        const cls = c.id === activeCourseId ? 'course-pill active' : 'course-pill';
         return `<a href="#${c.id}/ch01" class="${cls}">${escapeHtml(c.shortTitle)}</a>`;
       })
       .join('');
+    topnavEl.innerHTML = `<span class="course-bar-label">Tracks</span>${pills}`;
   }
 
   function renderSidebar(course, activeChapterId, flat, filterText = '') {
@@ -182,6 +184,10 @@
       html = html.replace(/(&lt;\/?)([a-zA-Z0-9-]+)/g, '$1<span class="hl-tag">$2</span>');
       block.innerHTML = html;
     });
+
+    chapterBodyEl.querySelectorAll('.tryit-btn').forEach((btn) => {
+      btn.innerHTML = 'Launch Live Lab &#9656;';
+    });
   }
 
   let currentRoute = null;
@@ -193,6 +199,9 @@
     const idx = flat.findIndex((c) => c.id === chapterId);
 
     renderTopnav(course.id);
+    if (chapterBreadcrumbEl) {
+      chapterBreadcrumbEl.textContent = `${course.shortTitle} • ${chapter.section}`;
+    }
     chapterBodyEl.innerHTML = chapter.html;
     enhanceCodeBlocks();
     renderNavButtons(course, flat, idx, chapterId);
