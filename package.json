@@ -1,0 +1,16 @@
+{
+  "name": "macle-w3schools",
+  "version": "1.0.0",
+  "description": "W3Schools-style interactive beginner tutorial and simulator for Macle Mini-Program development",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "serve": "node serve.js 4000",
+    "start": "node serve.js 4000",
+    "validate": "node scripts/validate.js",
+    "check": "npm run build && npm run validate"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
