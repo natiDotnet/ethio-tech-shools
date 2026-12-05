@@ -1,3 +1,15 @@
+/**
+ * EthioTech Schools — Automated Quality & Compliance Gate.
+ *
+ * Validates:
+ *   1. `content/courses.json` & per-course `chapters.json` schemas
+ *   2. Chapter Markdown standards (H1, top `> ` summary, balanced `:::`, valid JSON)
+ *   3. Compiled `site/js/tutorial-data.js` parity & HTML tag safety
+ *   4. `escapeHtml()` usage in `site/js/app.js`
+ *   5. Presence of SEO/GEO artifacts (`robots.txt`, `sitemap.xml`, `llms.txt`, static HTML)
+ *
+ * @module scripts/validate
+ */
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');

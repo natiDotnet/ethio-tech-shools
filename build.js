@@ -1,3 +1,15 @@
+/**
+ * EthioTech Schools — Static Site & Multi-Course Bundle Compiler.
+ *
+ * Reads `content/courses.json` and each course's `chapters.json` + Markdown
+ * lessons, then emits:
+ *   1. `site/js/tutorial-data.js` (SPA runtime bundle)
+ *   2. `site/courses/<courseId>/<chapterId>.html` (SEO/GEO static pages + JSON-LD)
+ *   3. `site/llms.txt` & `site/llms-full.txt` (AI agent knowledge exports)
+ *   4. `site/sitemap.xml` & `site/robots.txt` (crawler discovery)
+ *
+ * @module build
+ */
 const fs = require('fs');
 const path = require('path');
 
@@ -10,6 +22,11 @@ const catalog = JSON.parse(
   fs.readFileSync(path.join(CONTENT_DIR, 'courses.json'), 'utf8')
 );
 
+/**
+ * Parses a custom `:::tryit` directive block into `{ title, maml, mass, data }`.
+ * @param {string} blockText - Raw lines inside the `:::tryit ... :::` fence.
+ * @returns {{ title: string, maml: string, mass: string, data: string }}
+ */
 function parseTryItBlock(blockText) {
   const lines = blockText.split('\n');
   const result = { title: 'Try it Yourself', maml: '', mass: '', data: '{}' };
@@ -57,6 +74,13 @@ function inlineFormat(text) {
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 }
 
+/**
+ * Converts a chapter Markdown document into sanitized HTML with `w3-example`,
+ * `w3-panel`, and `ws-table-all` markup.
+ * @param {string} md - Raw Markdown file contents.
+ * @param {string} chapterId - Unique scoped ID (e.g. `macle-dsl-ch01`).
+ * @returns {string} Rendered HTML fragment.
+ */
 function markdownToHtml(md, chapterId) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   const out = [];

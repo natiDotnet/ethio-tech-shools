@@ -1,3 +1,12 @@
+/**
+ * EthioTech Schools — Zero-Dependency Static HTTP Server.
+ *
+ * Serves `site/` with MIME types for HTML, CSS, JS, JSON, XML, TXT, and MD,
+ * and enforces a path-traversal guard rooted at `SITE_DIR`.
+ *
+ * Usage: `node serve.js [port]` (default port: 4000)
+ * @module serve
+ */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');

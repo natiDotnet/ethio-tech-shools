@@ -43,6 +43,8 @@ Every chapter in `content/chapters/` must follow this exact structure:
 ## 3. Frontend & Security Standards
 
 - **XSS / HTML Tag Injection**: MAML component names contain `<` and `>` (e.g., `<view>`, `<textarea>`). Any dynamic title or text inserted via `innerHTML` **must** pass through `escapeHtml()`.
+- **Code Documentation (JSDoc)**: Every top-level script (`build.js`, `serve.js`, `scripts/validate.js`) and exported/core parser helper must carry a concise JSDoc `@module` / `@param` / `@returns` comment explaining its contract.
+- **AI Agent Alignment**: Any structural or workflow change must stay synchronized with [AGENTS.md](AGENTS.md).
 - **Theming**: Use CSS custom properties (`var(--et-*)`) in `site/css/ethiotech.css` so both Light and Dark modes work automatically.
 - **Responsive Units**: In `:::tryit` MASS examples, `1rpx` is simulated as `0.5px` (`750rpx = 375px` standard).
 

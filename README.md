@@ -35,22 +35,27 @@ macle-w3schools/
 ├── site/
 │   ├── index.html             # SPA shell & Interactive Live Lab modal
 │   ├── css/ethiotech.css      # EthioTech Schools design tokens, themes & responsive layout
+│   ├── courses/               # Generated static SEO/GEO HTML pages (DO NOT EDIT)
+│   ├── llms.txt & llms-full.txt # Generated AI Agent / GEO knowledge exports
+│   ├── sitemap.xml & robots.txt # Generated crawler & AI bot index
 │   └── js/
-│       ├── app.js             # Router, sidebar renderer, MAML/MASS live simulator
+│       ├── app.js             # Router, sidebar renderer, TOC rail, Live Lab simulator
 │       └── tutorial-data.js   # Generated bundle (DO NOT EDIT MANUALLY)
 ├── scripts/
-│   ├── validate.js            # Automated content, JSON & security gate
+│   ├── validate.js            # Automated schema, content, security & SEO/GEO gate
 │   └── bootstrap/             # Archived one-time curriculum generation scripts
-├── build.js                   # Static Markdown -> JS bundle compiler
+├── build.js                   # Static Markdown -> JS bundle + SSG + SEO/GEO compiler
 ├── serve.js                   # Zero-dependency Node.js HTTP static server
 ├── package.json               # Standardized npm scripts
+├── AGENTS.md                  # Mandatory operating guide for AI agents & developers
 ├── ARCHITECTURE.md            # System architecture & simulator design
-└── STANDARDS.md               # Authoring, coding, security & PR standards
+└── STANDARDS.md               # Authoring, coding, security, SEO/GEO & PR standards
 ```
 
 ---
 
 ## Key Documentation
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Build pipeline, SPA runtime, and MAML/MASS simulator design.
-- [STANDARDS.md](STANDARDS.md) — Mandatory rules for adding chapters, styling, security, and Definition of Done.
+- [AGENTS.md](AGENTS.md) — Operating rules, invariants, and workflows for AI coding agents & developers.
+- [ARCHITECTURE.md](ARCHITECTURE.md) — Build pipeline, SPA runtime, SSG/GEO outputs, and simulator design.
+- [STANDARDS.md](STANDARDS.md) — Mandatory rules for adding courses/chapters, JSDoc, responsive design, SEO/GEO, and Definition of Done.
