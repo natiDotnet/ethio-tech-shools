@@ -4,9 +4,9 @@ All contributors must follow these standards when adding chapters, modifying the
 
 ---
 
-## 1. Chapter Authoring Standard (W3Schools Format)
+## 1. Chapter Authoring Standard (EthioTech Format)
 
-Every chapter in `content/chapters/` must follow this exact structure:
+Every chapter in `content/courses/<courseId>/chapters/` must follow [`.agents/skills/ethiotech-chapter-author/SKILL.md`](.agents/skills/ethiotech-chapter-author/SKILL.md) and this exact structure:
 
 1. **H1 Title (Line 1)**: `# Chapter <N>: <Topic>`
 2. **Short Explanation (Lines 2–6)**: A concise `> ...` blockquote (1–2 sentences) explaining *what* the feature is and *why* it exists.

@@ -37,9 +37,10 @@ This file defines the mandatory rules, project boundaries, and workflows for **b
 ## 3. Common Agent Workflows
 
 ### Add a Chapter to an Existing Course
-1. Create `content/courses/<courseId>/chapters/NN-kebab-case.md` following `STANDARDS.md`.
-2. Register `{ "id": "chNN", "title": "...", "file": "NN-kebab-case.md" }` in `content/courses/<courseId>/chapters.json`.
-3. Run `npm run check` and verify exit code `0`.
+1. Read and follow the chapter authoring skill at `.agents/skills/ethiotech-chapter-author/SKILL.md`.
+2. Create `content/courses/<courseId>/chapters/NN-kebab-case.md` following `STANDARDS.md`.
+3. Register `{ "id": "chNN", "title": "...", "file": "NN-kebab-case.md" }` in `content/courses/<courseId>/chapters.json`.
+4. Run `npm run check` and verify exit code `0`.
 
 ### Add a New Course
 1. Create `content/courses/<courseId>/chapters.json` and `content/courses/<courseId>/chapters/`.
