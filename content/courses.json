@@ -1,0 +1,20 @@
+{
+  "platformTitle": "MacleSchools",
+  "defaultCourse": "macle-dsl",
+  "courses": [
+    {
+      "id": "macle-dsl",
+      "shortTitle": "MACLE DSL",
+      "title": "Macle Native DSL",
+      "description": "Complete 78-chapter guide to MAML, MASS, SJS, and ma.* APIs.",
+      "path": "macle-dsl"
+    },
+    {
+      "id": "macle-h5",
+      "shortTitle": "MACLE H5",
+      "title": "Macle H5 + JSSDK",
+      "description": "Build web-based mini-programs using HTML5 and the Macle JSSDK.",
+      "path": "macle-h5"
+    }
+  ]
+}

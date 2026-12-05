@@ -1,0 +1,13 @@
+{
+  "siteTitle": "Macle H5 + JSSDK Tutorial",
+  "siteSubtitle": "Build Web-Based Macle Mini-Programs with H5 & JSSDK",
+  "sections": [
+    {
+      "title": "Module 1: H5 Mini-Program Basics",
+      "chapters": [
+        { "id": "ch01", "title": "1. H5 Mini-Program Intro", "file": "01-h5-intro.md" },
+        { "id": "ch02", "title": "2. H5 Config & JSSDK", "file": "02-h5-config.md" }
+      ]
+    }
+  ]
+}
