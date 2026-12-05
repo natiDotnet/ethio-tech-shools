@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Macle Developer Tutorial — W3Schools Style</title>
+  <link rel="stylesheet" href="css/w3schools.css" />
+</head>
+
+<body>
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="top-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+      <a href="#" class="brand">
+        <span class="brand-badge">macle</span>
+        <span>Schools</span>
+      </a>
+    </div>
+    <div class="header-controls">
+      <div class="search-wrap">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search chapters... (/)" />
+      </div>
+      <button class="icon-btn" id="fontDownBtn" title="Decrease Font Size">A-</button>
+      <button class="icon-btn" id="fontUpBtn" title="Increase Font Size">A+</button>
+      <button class="icon-btn" id="themeToggle" title="Toggle Dark Mode">&#9790;</button>
+    </div>
+  </header>
+
+  <nav class="topnav" id="topnav"></nav>
+
+  <div class="layout">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrap">
+      <main class="main-content">
+        <div class="nav-buttons" id="topNavBtns"></div>
+        <article id="chapterBody"></article>
+        <hr class="w3-hr" />
+        <div class="nav-buttons" id="bottomNavBtns"></div>
+      </main>
+      <footer class="footer">
+        Macle Developer Tutorial (v26.6.0-LG0001) &bull; Tips: Press <strong>&larr;</strong> / <strong>&rarr;</strong>
+        to navigate chapters, <strong>/</strong> to search
+      </footer>
+    </div>
+  </div>
+
+  <!-- Interactive Try It Yourself Modal -->
+  <div class="tryit-modal" id="tryitModal" role="dialog" aria-modal="true">
+    <div class="tryit-shell">
+      <div class="tryit-toolbar">
+        <div class="tryit-tabs">
+          <button class="tryit-tab active" data-tab="maml">index.maml</button>
+          <button class="tryit-tab" data-tab="mass">index.mass</button>
+          <button class="tryit-tab" data-tab="data">Page.data (JSON)</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="tryitTitle" style="font-size:13px;opacity:0.85;margin-right:6px;"></span>
+          <button class="icon-btn" id="resetTryItBtn"
+            style="background:#334155;color:#fff;border-color:#475569;">&#8634; Reset</button>
+          <button class="w3-btn" id="runTryItBtn" style="padding:6px 14px;font-size:13px;">Run &#10095;</button>
+          <button class="icon-btn" id="closeTryItBtn"
+            style="background:#334155;color:#fff;border-color:#475569;">&#10005; Close</button>
+        </div>
+      </div>
+      <div class="tryit-body">
+        <div class="tryit-editor-pane">
+          <textarea id="tryitEditor" class="tryit-textarea" spellcheck="false"></textarea>
+        </div>
+        <div class="tryit-preview-pane">
+          <div class="phone-frame">
+            <div class="phone-status">
+              <span>9:41</span>
+              <span>Macle Simulator</span>
+              <span>100%</span>
+            </div>
+            <div class="phone-screen" id="phoneScreen"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/tutorial-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
