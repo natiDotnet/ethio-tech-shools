@@ -1,5 +1,5 @@
 window.MACLE_TUTORIAL = {
-  "platformTitle": "MacleSchools",
+  "platformTitle": "EthioTech Schools",
   "defaultCourse": "macle-dsl",
   "courseList": [
     {

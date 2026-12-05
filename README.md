@@ -1,6 +1,6 @@
-# Macle Developer Tutorial (`macle-w3schools`)
+# EthioTech Schools (`ethiotech-schools`)
 
-A zero-dependency, W3Schools-style interactive learning platform and MAML/MASS live simulator for **Macle Mini-Program Development** (v26.6.0-LG0001).
+A zero-dependency, W3Schools-style interactive learning platform and live simulator for **Ethiopian Tech Developer Tutorials** (starting with Macle Native DSL and Macle H5 + JSSDK).
 
 ---
 

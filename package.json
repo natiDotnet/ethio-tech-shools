@@ -1,7 +1,7 @@
 {
-  "name": "macle-w3schools",
+  "name": "ethiotech-schools",
   "version": "1.0.0",
-  "description": "W3Schools-style interactive beginner tutorial and simulator for Macle Mini-Program development",
+  "description": "EthioTech Schools — W3Schools-style interactive developer tutorials for Ethiopian tech platforms",
   "private": true,
   "scripts": {
     "build": "node build.js",

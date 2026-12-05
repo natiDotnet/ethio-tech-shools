@@ -197,7 +197,7 @@
     enhanceCodeBlocks();
     renderNavButtons(course, flat, idx, chapterId);
     renderSidebar(course, chapterId, flat, searchInput.value);
-    document.title = `${chapter.title} — ${course.title}`;
+    document.title = `${chapter.title} — ${catalog.platformTitle || 'EthioTech Schools'}`;
     sidebarEl.classList.remove('open');
     sidebarBackdrop?.classList.remove('open');
     window.scrollTo(0, 0);
